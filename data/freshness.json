@@ -1,5 +1,5 @@
 {
-  "build_time": "2026-12-01T03:53:35.147828Z",
+  "build_time": "2026-12-01T14:08:53.797165Z",
   "checked_date": "2026-12-01",
   "stale_count": 1,
   "stale": [
@@ -11,9 +11,9 @@
       "latest": "2026-11-30",
       "age_days": 1,
       "max_age_days": 8,
-      "build_age_days": 0,
+      "build_age_days": null,
       "note": "Daily, but metals only refresh once/day on the native cron (MetalPriceAPI free tier).",
-      "wrote_this_run": true,
+      "wrote_this_run": null,
       "consecutive_misses": 0
     },
     "consumer.json": {
@@ -64,8 +64,8 @@
         },
         "spr_monthly": {
           "status": "ok",
-          "latest": "2026-08-31",
-          "age_days": 92,
+          "latest": "2026-09-30",
+          "age_days": 62,
           "max_age_days": 105
         },
         "gasoline": {
@@ -145,10 +145,10 @@
       "latest": "2026-09-30",
       "age_days": 62,
       "max_age_days": 130,
-      "build_age_days": 6,
+      "build_age_days": 0,
       "note": "BEA advance estimate ~30d after quarter end; third estimate ~90d. 130 tolerates a delayed advance print.",
-      "wrote_this_run": false,
-      "consecutive_misses": 1,
+      "wrote_this_run": true,
+      "consecutive_misses": 0,
       "watch": {
         "ai_contrib.info_equipment": {
           "status": "ok",
@@ -420,10 +420,10 @@
       "latest": "2026-10-31",
       "age_days": 31,
       "max_age_days": 70,
-      "build_age_days": 0,
+      "build_age_days": 6,
       "note": "BEA Personal Income & Outlays lands ~day 28 of the following month (R~28) -- the longest monthly lag on the site.",
-      "wrote_this_run": true,
-      "consecutive_misses": 0
+      "wrote_this_run": false,
+      "consecutive_misses": 1
     },
     "ppi.json": {
       "status": "ok",
@@ -437,8 +437,8 @@
     },
     "treasuries.json": {
       "status": "ok",
-      "latest": "2026-11-30",
-      "age_days": 1,
+      "latest": "2026-12-01",
+      "age_days": 0,
       "max_age_days": 6,
       "build_age_days": 0,
       "note": "Daily H.15 yields; 6d covers a long holiday weekend.",
@@ -447,14 +447,14 @@
       "watch": {
         "fed_target_upper": {
           "status": "ok",
-          "latest": "2026-11-30",
-          "age_days": 1,
+          "latest": "2026-12-01",
+          "age_days": 0,
           "max_age_days": 6
         },
         "fed_target_lower": {
           "status": "ok",
-          "latest": "2026-11-30",
-          "age_days": 1,
+          "latest": "2026-12-01",
+          "age_days": 0,
           "max_age_days": 6
         },
         "fed_outlook.market_asof": {
