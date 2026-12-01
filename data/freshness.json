@@ -1,5 +1,5 @@
 {
-  "build_time": "2026-12-01T14:08:53.797165Z",
+  "build_time": "2026-12-01T19:11:15.988447Z",
   "checked_date": "2026-12-01",
   "stale_count": 1,
   "stale": [
@@ -70,8 +70,8 @@
         },
         "gasoline": {
           "status": "ok",
-          "latest": "2026-11-23",
-          "age_days": 8,
+          "latest": "2026-11-30",
+          "age_days": 1,
           "max_age_days": 12
         }
       }
@@ -94,8 +94,8 @@
         },
         "data_center_construction": {
           "status": "ok",
-          "latest": "2026-09-30",
-          "age_days": 62,
+          "latest": "2026-10-31",
+          "age_days": 31,
           "max_age_days": 66
         },
         "henry_hub": {
@@ -132,8 +132,8 @@
     },
     "equities.json": {
       "status": "ok",
-      "latest": "2026-11-30",
-      "age_days": 1,
+      "latest": "2026-12-01",
+      "age_days": 0,
       "max_age_days": 6,
       "build_age_days": 0,
       "note": "Daily index closes.",
@@ -305,8 +305,8 @@
     },
     "industry_surveys.json": {
       "status": "ok",
-      "latest": "2026-10-31",
-      "age_days": 31,
+      "latest": "2026-11-30",
+      "age_days": 1,
       "max_age_days": 45,
       "build_age_days": 0,
       "note": "ISM Mfg ~1st business day, ISM Svc ~3rd, NFIB 2nd Tuesday.",
@@ -327,8 +327,8 @@
         },
         "ism_manufacturing.production": {
           "status": "ok",
-          "latest": "2026-10-31",
-          "age_days": 31,
+          "latest": "2026-11-30",
+          "age_days": 1,
           "max_age_days": 45
         },
         "ism_services.business_activity": {
@@ -361,8 +361,8 @@
       "watch": {
         "jolts_openings": {
           "status": "ok",
-          "latest": "2026-09-30",
-          "age_days": 62,
+          "latest": "2026-10-31",
+          "age_days": 31,
           "max_age_days": 100
         },
         "challenger_layoffs": {
@@ -420,10 +420,10 @@
       "latest": "2026-10-31",
       "age_days": 31,
       "max_age_days": 70,
-      "build_age_days": 6,
+      "build_age_days": 0,
       "note": "BEA Personal Income & Outlays lands ~day 28 of the following month (R~28) -- the longest monthly lag on the site.",
-      "wrote_this_run": false,
-      "consecutive_misses": 1
+      "wrote_this_run": true,
+      "consecutive_misses": 0
     },
     "ppi.json": {
       "status": "ok",
@@ -459,8 +459,8 @@
         },
         "fed_outlook.market_asof": {
           "status": "ok",
-          "latest": "2026-11-27",
-          "age_days": 4,
+          "latest": "2026-11-30",
+          "age_days": 1,
           "max_age_days": 7
         },
         "fed_outlook.sep_asof": {

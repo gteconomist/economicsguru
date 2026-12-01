@@ -37184,7 +37184,11 @@
     ],
     [
       "2026-09",
-      7523.0
+      7525.0
+    ],
+    [
+      "2026-10",
+      7739.0
     ]
   ],
   "jolts_hires": [
@@ -38374,7 +38378,11 @@
     ],
     [
       "2026-09",
-      5402.0
+      5469.0
+    ],
+    [
+      "2026-10",
+      5365.0
     ]
   ],
   "jolts_quits": [
@@ -39564,7 +39572,11 @@
     ],
     [
       "2026-09",
-      3365.0
+      3434.0
+    ],
+    [
+      "2026-10",
+      3300.0
     ]
   ],
   "challenger_layoffs": [
@@ -50298,16 +50310,16 @@
       "label": "2026-09"
     },
     "openings": {
-      "value": 7523.0,
-      "delta": 333.0,
+      "value": 7739.0,
+      "delta": 214.0,
       "unit": "k",
-      "label": "2026-09"
+      "label": "2026-10"
     },
     "quits": {
-      "value": 3365.0,
-      "delta": 321.0,
+      "value": 3300.0,
+      "delta": -134.0,
       "unit": "k",
-      "label": "2026-09"
+      "label": "2026-10"
     },
     "challenger": {
       "value": 43994,
@@ -50325,8 +50337,8 @@
   "latest_label": "2026-10",
   "ces_latest": "2026-10",
   "cps_latest": "2026-10",
-  "jolts_latest": "2026-09",
-  "build_time": "2026-11-20T20:27:04Z",
+  "jolts_latest": "2026-10",
+  "build_time": "2026-12-01T19:03:07Z",
   "challenger_latest": "2026-10",
   "notice": "The BLS Employment Situation release for October 2025 is missing from the source data. Charts skip the missing month; month-over-month changes are not shown for the month immediately following."
 }
