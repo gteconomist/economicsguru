@@ -41395,6 +41395,10 @@
     [
       "2026-10",
       43994
+    ],
+    [
+      "2026-11",
+      75321
     ]
   ],
   "recent_grads": {
@@ -50322,10 +50326,10 @@
       "label": "2026-10"
     },
     "challenger": {
-      "value": 43994,
-      "delta": 713,
+      "value": 75321,
+      "delta": 31327,
       "unit": "k",
-      "label": "2026-10"
+      "label": "2026-11"
     },
     "health_share": {
       "value": 58.6,
@@ -50338,7 +50342,7 @@
   "ces_latest": "2026-10",
   "cps_latest": "2026-10",
   "jolts_latest": "2026-10",
-  "build_time": "2026-12-01T19:03:07Z",
-  "challenger_latest": "2026-10",
+  "build_time": "2026-12-03T14:03:06Z",
+  "challenger_latest": "2026-11",
   "notice": "The BLS Employment Situation release for October 2025 is missing from the source data. Charts skip the missing month; month-over-month changes are not shown for the month immediately following."
 }
