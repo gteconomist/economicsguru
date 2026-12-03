@@ -1,5 +1,5 @@
 {
-  "build_time": "2026-12-03T15:52:58.983067Z",
+  "build_time": "2026-12-03T19:09:56.923235Z",
   "checked_date": "2026-12-03",
   "stale_count": 0,
   "stale": [],
@@ -9,9 +9,9 @@
       "latest": "2026-12-02",
       "age_days": 1,
       "max_age_days": 8,
-      "build_age_days": 0,
+      "build_age_days": null,
       "note": "Daily, but metals only refresh once/day on the native cron (MetalPriceAPI free tier).",
-      "wrote_this_run": true,
+      "wrote_this_run": null,
       "consecutive_misses": 0
     },
     "consumer.json": {
@@ -50,8 +50,8 @@
       "watch": {
         "rigs_oil": {
           "status": "ok",
-          "latest": "2026-11-20",
-          "age_days": 13,
+          "latest": "2026-11-27",
+          "age_days": 6,
           "max_age_days": 16
         },
         "brent": {
@@ -62,8 +62,8 @@
         },
         "spr_monthly": {
           "status": "ok",
-          "latest": "2026-08-31",
-          "age_days": 94,
+          "latest": "2026-09-30",
+          "age_days": 64,
           "max_age_days": 105
         },
         "gasoline": {
@@ -143,10 +143,10 @@
       "latest": "2026-09-30",
       "age_days": 64,
       "max_age_days": 130,
-      "build_age_days": 0,
+      "build_age_days": 8,
       "note": "BEA advance estimate ~30d after quarter end; third estimate ~90d. 130 tolerates a delayed advance print.",
-      "wrote_this_run": true,
-      "consecutive_misses": 0,
+      "wrote_this_run": false,
+      "consecutive_misses": 1,
       "watch": {
         "ai_contrib.info_equipment": {
           "status": "ok",
@@ -196,8 +196,8 @@
     },
     "housing_mortgage_activity.json": {
       "status": "ok",
-      "latest": "2026-11-30",
-      "age_days": 3,
+      "latest": "2026-12-03",
+      "age_days": 0,
       "max_age_days": 16,
       "build_age_days": 0,
       "note": "MBA weekly applications Wednesdays; FRED rate series daily/weekly.",
@@ -331,8 +331,8 @@
         },
         "ism_services.business_activity": {
           "status": "ok",
-          "latest": "2026-10-31",
-          "age_days": 33,
+          "latest": "2026-11-30",
+          "age_days": 3,
           "max_age_days": 48
         }
       }
@@ -457,8 +457,8 @@
         },
         "fed_outlook.market_asof": {
           "status": "ok",
-          "latest": "2026-12-01",
-          "age_days": 2,
+          "latest": "2026-12-02",
+          "age_days": 1,
           "max_age_days": 7
         },
         "fed_outlook.sep_asof": {
