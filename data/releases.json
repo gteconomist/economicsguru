@@ -1,6 +1,19 @@
 {
  "releases": [
   {
+   "id": "jobs",
+   "name": "Jobs Report",
+   "period": "Nov 2026",
+   "period_key": [
+    2026,
+    11
+   ],
+   "value": "-6K payrolls",
+   "url": "/labor/jobs/",
+   "where": "Labor › Jobs & Unemployment",
+   "seen": "2026-12-04"
+  },
+  {
    "id": "orders",
    "name": "Factory Orders",
    "period": "Oct 2026",
@@ -233,19 +246,6 @@
    "url": "/industry/surveys/#cIndSurveysNfibOptimism",
    "where": "Growth › Business Surveys",
    "seen": "2026-11-10"
-  },
-  {
-   "id": "jobs",
-   "name": "Jobs Report",
-   "period": "Oct 2026",
-   "period_key": [
-    2026,
-    10
-   ],
-   "value": "+165K payrolls",
-   "url": "/labor/jobs/",
-   "where": "Labor › Jobs & Unemployment",
-   "seen": "2026-11-06"
   },
   {
    "id": "gdp",

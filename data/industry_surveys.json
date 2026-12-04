@@ -1,5 +1,5 @@
 {
-  "build_time": "2026-12-03T19:09:44.089339Z",
+  "build_time": "2026-12-04T13:52:12.586206Z",
   "latest_label": "2026-11-01",
   "kpis": {
     "ism_mfg_total": {
@@ -47051,7 +47051,7 @@
   },
   "scraped_this_run": {
     "ism_manufacturing": false,
-    "ism_services": true,
+    "ism_services": false,
     "cass_freight": true,
     "nfib_sbet": false
   },

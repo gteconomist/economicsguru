@@ -1187,6 +1187,10 @@
     [
       "2026-10",
       4.1
+    ],
+    [
+      "2026-11",
+      4.0
     ]
   ],
   "u6_rate": [
@@ -2377,6 +2381,10 @@
     [
       "2026-10",
       7.9
+    ],
+    [
+      "2026-11",
+      7.5
     ]
   ],
   "lfp_rate": [
@@ -3567,6 +3575,10 @@
     [
       "2026-10",
       61.9
+    ],
+    [
+      "2026-11",
+      61.8
     ]
   ],
   "payroll_mom": [
@@ -4752,11 +4764,15 @@
     ],
     [
       "2026-09",
-      60.0
+      3.0
     ],
     [
       "2026-10",
-      165.0
+      144.0
+    ],
+    [
+      "2026-11",
+      -6.0
     ]
   ],
   "payroll_level": [
@@ -5946,11 +5962,15 @@
     ],
     [
       "2026-09",
-      159128.0
+      159071.0
     ],
     [
       "2026-10",
-      159293.0
+      159215.0
+    ],
+    [
+      "2026-11",
+      159209.0
     ]
   ],
   "household_employment_mom": [
@@ -7137,6 +7157,10 @@
     [
       "2026-10",
       463.0
+    ],
+    [
+      "2026-11",
+      22.0
     ]
   ],
   "ahe_yoy": [
@@ -8078,11 +8102,15 @@
     ],
     [
       "2026-09",
-      3.16
+      3.22
     ],
     [
       "2026-10",
-      3.12
+      3.18
+    ],
+    [
+      "2026-11",
+      2.97
     ]
   ],
   "real_ahe_yoy": [
@@ -10015,6 +10043,10 @@
     [
       "2026-10",
       34.4
+    ],
+    [
+      "2026-11",
+      34.4
     ]
   ],
   "ft_level": [
@@ -11205,6 +11237,10 @@
     [
       "2026-10",
       135090.0
+    ],
+    [
+      "2026-11",
+      136023.0
     ]
   ],
   "pt_level": [
@@ -12395,6 +12431,10 @@
     [
       "2026-10",
       28504.0
+    ],
+    [
+      "2026-11",
+      27632.0
     ]
   ],
   "foreign_born_yoy": [
@@ -13293,6 +13333,10 @@
     [
       "2026-09",
       1.66
+    ],
+    [
+      "2026-11",
+      2.93
     ]
   ],
   "native_born_yoy": [
@@ -14191,6 +14235,10 @@
     [
       "2026-09",
       -0.72
+    ],
+    [
+      "2026-11",
+      -0.73
     ]
   ],
   "lf_foreign_yoy3": [
@@ -15085,6 +15133,10 @@
     [
       "2026-09",
       -0.75
+    ],
+    [
+      "2026-11",
+      1.83
     ]
   ],
   "lf_native_yoy3": [
@@ -15979,6 +16031,10 @@
     [
       "2026-09",
       -0.62
+    ],
+    [
+      "2026-11",
+      -0.99
     ]
   ],
   "lf_total_yoy3": [
@@ -17113,6 +17169,10 @@
     [
       "2026-09",
       -0.65
+    ],
+    [
+      "2026-11",
+      -0.46
     ]
   ],
   "lfp_age": {
@@ -20896,6 +20956,10 @@
       [
         "2026-10",
         36.7
+      ],
+      [
+        "2026-11",
+        36.1
       ]
     ],
     "a2024": [
@@ -24678,6 +24742,10 @@
       [
         "2026-10",
         71.9
+      ],
+      [
+        "2026-11",
+        72.5
       ]
     ],
     "a2554": [
@@ -28460,6 +28528,10 @@
       [
         "2026-10",
         83.7
+      ],
+      [
+        "2026-11",
+        83.5
       ]
     ],
     "a5564": [
@@ -32202,6 +32274,10 @@
       [
         "2026-10",
         66.8
+      ],
+      [
+        "2026-11",
+        66.8
       ]
     ],
     "a65p": [
@@ -35943,6 +36019,10 @@
       ],
       [
         "2026-10",
+        18.7
+      ],
+      [
+        "2026-11",
         18.7
       ]
     ]
@@ -48469,100 +48549,100 @@
   },
   "recent_grads_release": "November 2, 2026, with 2026:Q3 data",
   "sectors": {
-    "month": "2026-10",
-    "total": 885.0,
-    "health": 519.0,
-    "health_share_pct": 58.6,
+    "month": "2026-11",
+    "total": 760.0,
+    "health": 470.0,
+    "health_share_pct": 61.8,
     "rows": [
       {
         "key": "health",
         "id": "CES6562000001",
         "label": "Health care & social assistance",
-        "change": 519.0
+        "change": 470.0
       },
       {
         "key": "profbus",
         "id": "CES6000000001",
         "label": "Professional & business services",
-        "change": 269.0
-      },
-      {
-        "key": "construction",
-        "id": "CES2000000001",
-        "label": "Construction",
-        "change": 124.0
+        "change": 197.0
       },
       {
         "key": "manuf",
         "id": "CES3000000001",
         "label": "Manufacturing",
-        "change": 78.0
+        "change": 104.0
       },
       {
-        "key": "retail",
-        "id": "CES4200000001",
-        "label": "Retail trade",
-        "change": 63.0
-      },
-      {
-        "key": "other",
-        "id": "CES8000000001",
-        "label": "Other services",
-        "change": 46.0
+        "key": "construction",
+        "id": "CES2000000001",
+        "label": "Construction",
+        "change": 93.0
       },
       {
         "key": "transport",
         "id": "CES4300000001",
         "label": "Transportation & warehousing",
-        "change": 17.0
+        "change": 59.0
       },
       {
-        "key": "leisure",
-        "id": "CES7000000001",
-        "label": "Leisure & hospitality",
-        "change": 16.0
+        "key": "retail",
+        "id": "CES4200000001",
+        "label": "Retail trade",
+        "change": 38.0
+      },
+      {
+        "key": "other",
+        "id": "CES8000000001",
+        "label": "Other services",
+        "change": 30.0
       },
       {
         "key": "wholesale",
         "id": "CES4142000001",
         "label": "Wholesale trade",
-        "change": 14.0
-      },
-      {
-        "key": "utilities",
-        "id": "CES4422000001",
-        "label": "Utilities",
-        "change": 10.0
+        "change": 16.0
       },
       {
         "key": "educ",
         "id": "CES6561000001",
         "label": "Private education",
+        "change": 12.0
+      },
+      {
+        "key": "utilities",
+        "id": "CES4422000001",
+        "label": "Utilities",
         "change": 6.0
       },
       {
         "key": "mining",
         "id": "CES1000000001",
         "label": "Mining & logging",
-        "change": -1.0
+        "change": 2.0
+      },
+      {
+        "key": "leisure",
+        "id": "CES7000000001",
+        "label": "Leisure & hospitality",
+        "change": -14.0
       },
       {
         "key": "govt",
         "id": "CES9000000001",
         "label": "Government",
-        "change": -58.0
+        "change": -42.0
       },
       {
         "key": "finance",
         "id": "CES5500000001",
         "label": "Financial activities",
-        "change": -99.0
+        "change": -103.0
       },
       {
         "key": "info",
         "id": "CES5000000001",
         "label": "Information",
-        "change": -119.0
+        "change": -109.0
       }
     ],
     "jobs_12m": [
@@ -49704,11 +49784,15 @@
       ],
       [
         "2026-09",
-        580.0
+        523.0
       ],
       [
         "2026-10",
-        885.0
+        807.0
+      ],
+      [
+        "2026-11",
+        760.0
       ]
     ],
     "health_jobs_12m": [
@@ -49986,11 +50070,15 @@
       ],
       [
         "2026-09",
-        511.0
+        501.0
       ],
       [
         "2026-10",
-        519.0
+        506.0
+      ],
+      [
+        "2026-11",
+        470.0
       ]
     ],
     "ex_health_jobs_12m": [
@@ -50268,44 +50356,48 @@
       ],
       [
         "2026-09",
-        69.0
+        22.0
       ],
       [
         "2026-10",
-        366.0
+        301.0
+      ],
+      [
+        "2026-11",
+        290.0
       ]
     ]
   },
   "kpis": {
     "unemployment": {
-      "value": 4.1,
+      "value": 4.0,
       "delta": -0.1,
       "unit": "pp",
-      "label": "2026-10"
+      "label": "2026-11"
     },
     "u6": {
-      "value": 7.9,
-      "delta": 0.3,
+      "value": 7.5,
+      "delta": -0.4,
       "unit": "pp",
-      "label": "2026-10"
+      "label": "2026-11"
     },
     "payrolls": {
-      "value": 165.0,
-      "delta": 105.0,
+      "value": -6.0,
+      "delta": -150.0,
       "unit": "k",
-      "label": "2026-10"
+      "label": "2026-11"
     },
     "lfp": {
-      "value": 61.9,
-      "delta": 0.1,
+      "value": 61.8,
+      "delta": -0.1,
       "unit": "pp",
-      "label": "2026-10"
+      "label": "2026-11"
     },
     "ahe_yoy": {
-      "value": 3.12,
-      "delta": -0.04,
+      "value": 2.97,
+      "delta": -0.21,
       "unit": "pp",
-      "label": "2026-10"
+      "label": "2026-11"
     },
     "real_ahe_yoy": {
       "value": -0.53,
@@ -50332,17 +50424,17 @@
       "label": "2026-11"
     },
     "health_share": {
-      "value": 58.6,
+      "value": 61.8,
       "delta": 0,
       "unit": "pp",
-      "label": "2026-10"
+      "label": "2026-11"
     }
   },
-  "latest_label": "2026-10",
-  "ces_latest": "2026-10",
-  "cps_latest": "2026-10",
+  "latest_label": "2026-11",
+  "ces_latest": "2026-11",
+  "cps_latest": "2026-11",
   "jolts_latest": "2026-10",
-  "build_time": "2026-12-03T14:03:06Z",
+  "build_time": "2026-12-04T13:48:36Z",
   "challenger_latest": "2026-11",
   "notice": "The BLS Employment Situation release for October 2025 is missing from the source data. Charts skip the missing month; month-over-month changes are not shown for the month immediately following."
 }
