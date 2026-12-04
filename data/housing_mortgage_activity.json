@@ -7699,6 +7699,10 @@
     [
       "2026-11-20",
       151.6
+    ],
+    [
+      "2026-11-27",
+      155.0
     ]
   ],
   "mba_refinance": [
@@ -15401,12 +15405,16 @@
     [
       "2026-11-20",
       535.5
+    ],
+    [
+      "2026-11-27",
+      468.5
     ]
   ],
-  "mba_latest_week": "2026-11-20",
-  "mba_refi_share": 40.1,
+  "mba_latest_week": "2026-11-27",
+  "mba_refi_share": 37.7,
   "mba_arm_share": 11.5,
-  "mba_latest_source": "https://www.mba.org/news-and-research/newsroom/news/2026/11/25/mortgage-applications-increase-in-latest-mba-weekly-survey",
+  "mba_latest_source": "https://www.mba.org/news-and-research/newsroom/news/2026/12/02/mortgage-applications-decrease-in-latest-mba-weekly-survey",
   "mortgage_30y": [
     [
       "1971-04-02",
@@ -46022,7 +46030,7 @@
     ],
     [
       "2026-12-03",
-      4.97
+      5.02
     ]
   ],
   "spread_30y_10y": [
@@ -57648,7 +57656,7 @@
     ],
     [
       "2026-12-03",
-      2.24
+      2.19
     ]
   ],
   "mortgage_30y_m": [
@@ -68747,29 +68755,29 @@
       "label": "2026-12-03"
     },
     "spread_30y_10y": {
-      "value": 2.24,
-      "delta": -0.04,
+      "value": 2.19,
+      "delta": -0.09,
       "label": "2026-12-03"
     },
     "purchase_index": {
-      "value": 151.6,
-      "delta": 14.0,
-      "label": "2026-11-20"
+      "value": 155.0,
+      "delta": 3.4,
+      "label": "2026-11-27"
     },
     "refinance_index": {
-      "value": 535.5,
-      "delta": 2.7,
-      "label": "2026-11-20"
+      "value": 468.5,
+      "delta": -67.0,
+      "label": "2026-11-27"
     },
     "refi_share": {
-      "value": 40.1,
+      "value": 37.7,
       "delta": null,
-      "label": "2026-11-20"
+      "label": "2026-11-27"
     },
     "arm_share": {
       "value": 11.5,
       "delta": null,
-      "label": "2026-11-20"
+      "label": "2026-11-27"
     },
     "delinquency_rate": {
       "value": 1.81,
@@ -68792,16 +68800,16 @@
       "label": "2025-12-31"
     }
   },
-  "latest_label": "2026-11-20",
-  "build_time": "2026-12-04T19:03:57Z",
-  "csv_rows_appended_this_run": 0,
+  "latest_label": "2026-11-27",
+  "build_time": "2026-12-04T21:26:01Z",
+  "csv_rows_appended_this_run": 1,
   "tavily_scrape_succeeded": true,
   "eff_rate_succeeded": true,
   "eff_rate_rows": 591,
   "debt_csv_rows": 111,
   "debt_latest_quarter": "2026-09-30",
   "csv_baseline_loaded": true,
-  "mba_history_rows": 1925,
+  "mba_history_rows": 1926,
   "hai_csv_loaded": true,
   "hai_csv_rows": 550,
   "hai_csv_rows_appended_this_run": 0,
