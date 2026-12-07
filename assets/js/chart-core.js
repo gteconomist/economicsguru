@@ -241,6 +241,367 @@ window.EG = (function () {
         }catch(e){ /* axis cosmetics must never break a chart */ }
       }
     });
+    // Keep each card's title and subtitle in step with its legend (see ttSync).
+    Chart.register({
+      id:'legendTitles',
+      beforeUpdate:function(chart){
+        try{ ttSync(chart); }catch(e){ /* wording must never break a chart */ }
+      }
+    });
+  }
+
+  // ---- titles that follow the legend -------------------------------------------
+  // A card's title (.ct) and subtitle (.cs) are written for the chart as it first
+  // appears ("Bitcoin vs. Gold", "... (left axis) vs. ... (right axis)"). When a
+  // reader switches a series off in the legend, the wording is rebuilt to match
+  // what is still showing — on the page, and so in the PNG exports and the
+  // PowerPoint add-in, which read the card. Switching everything back on restores
+  // the original wording exactly. Download file names never change.
+  //
+  // Two sources of wording, tried in this order:
+  //   1. TITLE_ALTS[canvasId] below — hand-written, for charts where the
+  //      automatic result reads badly.
+  //   2. Automatic: a "A vs. B" / "A & B" title whose pieces can be matched to
+  //      legend labels, and a subtitle whose pieces carry "(left)" / "(right)".
+  //      When the pieces cannot be matched with confidence the wording is left alone.
+  //
+  // TITLE_ALTS entry:  canvasId: { t:'title template', s:'subtitle template', one:{...} }
+  //   Template: text in {braces} belongs to a series and disappears with it; text
+  //   outside braces always stays, except the joiner between two braces, which
+  //   goes when either side goes.
+  //     {Gold}                    tied to the series whose legend label contains "gold"
+  //     {Policy rate|Fed funds}   shows "Policy rate", tied to the "Fed funds" series
+  //     {Unemployment|U-3+U-6}    stays while EITHER series is showing
+  //     {Level|@left} {Growth|@right}   tied to everything on that y axis
+  //     {Total|#0}                tied to the first series (0-based position)
+  //   one: wording used when exactly ONE series is left, keyed by a piece of its
+  //   legend label:  one:{ 'gold':{ t:'Gold', s:'Spot price, $/oz' } }
+  //   Leave out t or s to let the automatic rule handle that line.
+  var TITLE_ALTS = {
+    // ---- Labor ----
+    cUrLfp:        { t:'{Unemployment|Unemployment+U-6} & {Participation}' },
+    cJobs12m:      { t:'12-Month Job Growth — {Health Care} vs. {Everything Else|All other+Total nonfarm}',
+                     one:{ 'total nonfarm':{ t:'12-Month Job Growth — Total Nonfarm' }, 'all other':{ t:'12-Month Job Growth — Excluding Health Care' } } },
+    cJolts:        { t:'JOLTS — {Openings}, {Hires}, {Quits}' },
+    cWages:        { t:'{Wages|earnings} & {Hours|hours}' },
+    // ---- Markets ----
+    cCmGoldSilver: { one:{ 'gold':{ s:'Spot price, $/oz' }, 'silver':{ s:'Spot price, $/oz' } } },
+    cCmCrude:      { one:{ 'wti':{ s:'Spot price, $/barrel — U.S. benchmark' }, 'brent':{ s:'Spot price, $/barrel — international benchmark' } } },
+    cTrFfrVs10y:   { s:'{Policy rate|Fed funds} vs. {long-term market yield|10-year}' },
+    cTrCredit:     { one:{ 'high yield':{ t:'High-Yield Corporate Credit Spread' }, 'investment grade':{ t:'Investment-Grade Corporate Credit Spread' } } },
+    cEqNdqRut:     { s:'{Tech-heavy large caps|Nasdaq} vs. {small caps|Russell}' },
+    cEqRebased:    { s:'{S&P 500}, {Nasdaq}, {Dow} & {Russell 2000}, each = 100 at start of window' },
+    // ---- Counties ----
+    cCtyUr:        { s:'Monthly, not seasonally adjusted — {county|#0} vs. {Georgia} vs. {U.S.|United States}' },
+    cCtyWage:      { s:'Annual average, all covered employment — {county|#0} vs. {Georgia} vs. {U.S.|United States}' },
+    cCtyIncome:    { s:'Annual, current dollars — {county|#0} vs. {Georgia} vs. {U.S.|United States}' },
+    cCtyPop:       { one:{ 'growth':{ t:'Population Growth', s:'Annual estimates — growth rate' } } },
+    cCtyPermits:   { s:'Housing units authorized per year — {single-family} vs. {multi-family}, stacked' },
+    cCtyHomeValue: { one:{ 'median home value':{ t:'Median Home Value', s:'Median home value' },
+                           'affordable':{ t:'Home Price Affordable at 30% of Income', s:'The price affordable at 30% of median income' },
+                           'median hh income':{ t:'Median Household Income', s:'Median household income' } } },
+    cCtyRent:      { one:{ 'median gross rent':{ t:'Median Gross Rent', s:'Median gross rent' },
+                           'affordable':{ t:'Rent Affordable at 30% of Income', s:'Rent affordable at 30% of median income' },
+                           'rent burden':{ t:'Rent Burden', s:'Rent burden, percent' } } },
+    // ---- Housing ----
+    cNhMedianPrice:{ one:{ 'median':{ s:'NSA, USD' }, 'average':{ s:'NSA, USD' } } },
+    cNhRegional:   { s:'SAAR — {Northeast|#3}, {Midwest|#2}, {South|#0}, {West|#1}' },
+    cNhNahbRegional:{ s:'Regional builder sentiment, 3-month moving average (as NAHB reports it) — {Northeast|#3}, {Midwest|#2}, {South|#0}, {West|#1}' },
+    cPsStartsVsComp:{ one:{ 'pipeline gap':{ t:'Pipeline Gap — Starts Minus Completions', s:'Total SAAR, starts minus completions' } } },
+    cPsPvsS:       { one:{ 'permits':{ s:'Total SAAR' }, 'starts':{ s:'Total SAAR' } } },
+    cPsYoy:        { s:'{Permits} and {starts}, total SAAR — cycle indicator' },
+    cRentYoy:      { s:'Apartment List national rent estimate, NSA{; CPI rent of primary residence for comparison|CPI rent}',
+                     one:{ 'cpi rent':{ t:'CPI Rent — Year-over-Year % Change', s:'CPI rent of primary residence, SA' } } },
+    cRentLevel:    { s:'Dollars per month, NSA — {U.S.|United States}, {Atlanta metro}, {Georgia}' },
+    cRentYoyAtl:   { t:'Rent Growth — {U.S.|United States} vs. {Atlanta} vs. {Georgia}' },
+    cMaGoldenHandcuff:{ t:'“Golden Handcuff”: {Market Rate|30-year} vs {Effective Rate on Outstanding Debt|Effective rate}',
+                     s:'Monthly; {30Y PMMS|30-year} vs {effective rate on outstanding mortgage debt|Effective rate}' },
+    // ---- GDP ----
+    cGdpVsGdi:     { one:{ 'gdp yoy':{ s:'Real GDP' }, 'gdi yoy':{ s:'Real GDI' } } },
+    cGdpAiContrib: { t:'{AI-Related Investment|Information processing+Software} vs. {Consumer Spending} — Contributions to GDP Growth',
+                     s:'Percentage points of real GDP growth at an annual rate; {information processing equipment + software|Information processing+Software} vs. {personal consumption|Consumer spending}' },
+    cGdpProductivity:{ s:'{Non-farm business} and {manufacturing}; % change at annual rate' },
+    // ---- Industry ----
+    cIndSurveysIsmSvcInventories:{ t:'ISM Services — {Inventories|Inventories (} vs. {Inventory Sentiment}' },
+    cIndSurveysPmiComposite:{ one:{ 'manufacturing':{ t:'ISM Manufacturing PMI', s:'ISM Manufacturing total, with the 50 threshold' },
+                                    'services':{ t:'ISM Services PMI', s:'ISM Services composite, with the 50 threshold' } } },
+    cIndMfgIpIndex:{ s:'Index 2017=100, SA — {total industrial production|Total} and {manufacturing}' },
+    cIndMfgCoreCapexLevels:{ s:'Nondefense capital goods excluding aircraft, value of {shipments} and {new orders}, $ billions, SA — data since 1992; gray bands = NBER recessions' },
+    cIndMfgAdvanceDurable:{ one:{ 'defense (right':{ s:'Census M3 advance report, SA, MoM %' } } },
+    cIndMfgElectricity:{ one:{ 'cpi':{ t:'CPI: Electricity', s:'CPI electricity index, 1982-84=100' } } },
+    // ---- Inflation ----
+    cYoy:          { t:'{Headline|#0} · {Core|#1} · {Supercore|#2}' },
+    cVintage:      { t:'CPI: {1970s|1971} vs. {Now|2018}' },
+    cPceComp:      { s:'Year-over-year: {goods}, {services}, {supercore}, {energy}' },
+    // ---- Energy ----
+    cEnGenCpi:     { one:{ 'cpi':{ t:'CPI: Electricity', s:'CPI electricity index, 1982-84=100' } } },
+    cEnDataCenter: { one:{ 'electric power':{ t:'Electric Power Construction Spending', s:'Private construction put in place, seasonally adjusted annual rate, $ billions' } } },
+    cEnPrices:     { t:'{Oil|Brent} & {Fuel|gasoline+diesel} Prices',
+                     one:{ 'brent':{ t:'Brent Crude Oil Price' }, 'gasoline':{ t:'Regular Gasoline Price', s:'U.S. retail regular gasoline, $/gallon' },
+                           'diesel':{ t:'Diesel Price', s:'U.S. retail diesel, $/gallon' } } },
+    cEnSprPrice:   { t:'{SPR Stocks} vs. {the Price of Oil|WTI}' },
+    cEnGasStorage: { t:'{Natural Gas in Storage|Working gas} vs. {5-Year Range|5-yr}' },
+    cEnCrudeStocks:{ t:'{Commercial Crude Inventories|Crude stocks} vs. {5-Year Range|5-yr}' },
+    // ---- Consumer ----
+    cCsIncomeReal: { t:'{Personal Income|income+disposable} & {Consumption} — Real MoM' },
+    cCsRevolving:  { t:'Revolving Consumer Credit — {Total|Revolving credit} & {YoY %|YoY}',
+                     s:'{Total revolving credit ($T, SA)|Revolving credit}; {YoY % change|YoY}' },
+    cCsCreditChange:{ s:'Stacked bars, $B SA: monthly change in {revolving|#0} & {nonrevolving|#1} consumer credit' },
+    cCsDelinquency:{ s:'{Credit card}, {mortgage}, {auto}, {student} — % of category balance, quarterly' },
+    cCsAutoAbs:    { t:'Auto Loan Delinquencies — 60+ Days, {Prime|#1} vs. {Subprime|#0}' },
+    cCsRetailMom:  { one:{ 'yoy':{ t:'Retail Sales — Year-over-Year Change', s:'Total retail sales, YoY %' } } },
+    // ---- Leading indicators ----
+    cTriIndex:     { t:'{Leading}, {Coincident} & {Lagging} Indexes',
+                     one:{ 'leading':{ t:'Leading Index' }, 'coincident':{ t:'Coincident Index' }, 'lagging':{ t:'Lagging Index' } } },
+    // ---- Government ----
+    cGovEmp:       { one:{ 'federal':{ t:'Federal Government Employment', s:'Millions of workers' },
+                           'state':{ t:'State + Local Government Employment', s:'Millions of workers' } } },
+    cGovOutRcpt:   { t:'Federal {Outlays} vs. {Receipts}',
+                     one:{ 'outlays':{ s:'Trailing-12-month sum, $B' }, 'receipts':{ s:'Trailing-12-month sum, $B' } } },
+    cGovWealthLevels:{ t:'{Top-10% Household Assets|Top 10%+of which} vs. {Federal Debt}' }
+  };
+
+  var AX_WORD = /\(([^()]*?),\s*(?:left|right)(?:\s+axis)?\)|\s*\((?:left|right)(?:\s+axis)?\)|\s+on (?:the )?(?:left|right)(?:[- ]hand)?(?:\s+axis)?\b|\s+(?:left|right)\s+axis\b/gi;
+  function ttNorm(s){ return String(s == null ? '' : s).replace(/\s+/g,' ').trim(); }
+  // remove "(left)", "(right axis)", "($, left)" -> "($)", "dual axis" notes
+  function stripAxisWords(s){
+    return ttNorm(String(s)
+      .replace(AX_WORD, function(m, inner){ return inner ? '(' + inner + ')' : ''; })
+      .replace(/\s*\((?:different scales|dual axis)\)/gi, '')
+      .replace(/^\s*dual axis\s*[—–:-]\s*/i, '')
+      .replace(/\s*[—–,;]\s*dual axis\b/gi, ''));
+  }
+  function ttTidy(s){
+    s = ttNorm(s).replace(/\s+([,;:])/g, '$1').replace(/^[\s—–,;:&·-]+/, '').replace(/[\s—–,;:&·-]+$/, '');
+    return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+  }
+  function ttWords(s){
+    return ttNorm(s).toLowerCase().replace(/\([^)]*\)/g, ' ').split(/[^a-z0-9%+.$-]+/).map(function(w){
+      w = w.replace(/^[.-]+|[.-]+$/g, '');
+      if(/ies$/.test(w)) return w.slice(0, -3) + 'y';
+      return (w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) ? w.slice(0, -1) : w;
+    }).filter(function(w){ return w && !TT_STOP[w]; });
+  }
+  var TT_STOP = { the:1, of:1, and:1, vs:1, a:1, an:1, to:1, 'in':1, by:1, 'for':1, total:1, all:1 };
+  // A flat reference line (0% line, "50 = neutral", a long-run average) is not a
+  // series a title would name.
+  function ttIsRef(ds){
+    var d = ds && ds.data, first, n = 0, i, v;
+    if(!d || !d.length) return false;
+    for(i = 0; i < d.length; i++){ v = d[i]; if(v == null) continue;
+      if(typeof v !== 'number') return false;
+      if(!n){ first = v; } else if(v !== first){ return false; }
+      n++; }
+    return n > 1;
+  }
+  // What the legend currently says about a chart.
+  function ttState(chart){
+    var sets = (chart.data && chart.data.datasets) || [], st = { ds:[], dropped:0, shown:[], axBase:{}, axLive:{} };
+    sets.forEach(function(d, i){
+      var ax = d.yAxisID || 'y', vis = chart.isDatasetVisible(i);
+      var o = { i:i, label:ttNorm(d.label), lc:ttNorm(d.label).toLowerCase(), axis:ax, vis:vis,
+                base:!d.hidden, ref:ttIsRef(d), named:!d.egNoLegend };
+      o.words = ttWords(o.label);
+      st.ds.push(o);
+      if(o.ref) return;
+      if(o.base) st.axBase[ax] = 1;
+      if(vis) st.axLive[ax] = 1;
+      if(!o.named) return;
+      if(o.base && !vis) st.dropped++;
+      if(vis) st.shown.push(o);
+    });
+    st.nBase = Object.keys(st.axBase).length; st.nLive = Object.keys(st.axLive).length;
+    st.oneAxis = st.nBase > 1 && st.nLive <= 1;
+    return st;
+  }
+  function ttAxisSide(chart, id){
+    var s = chart.scales && chart.scales[id];
+    if(s && s.$axOrig && s.$axOrig.position) return s.$axOrig.position;
+    var o = chart.options && chart.options.scales && chart.options.scales[id];
+    return (o && o.position) || (id === 'y' ? 'left' : 'right');
+  }
+  // Is the series (or axis) a {piece} is tied to still showing?
+  function ttRefLive(ref, st, chart){
+    var hit = false, live = false;
+    String(ref).split('+').forEach(function(r){
+      r = ttNorm(r).toLowerCase(); if(!r) return;
+      if(r.charAt(0) === '@'){
+        var side = r.slice(1);
+        st.ds.forEach(function(d){ if(d.ref) return;
+          if(ttAxisSide(chart, d.axis) === side){ hit = true; if(d.vis) live = true; } });
+      } else if(r.charAt(0) === '#'){
+        var d0 = st.ds[+r.slice(1)]; if(d0){ hit = true; if(d0.vis) live = true; }
+      } else {
+        st.ds.forEach(function(d){ if(d.lc.indexOf(r) > -1){ hit = true; if(d.vis) live = true; } });
+      }
+    });
+    return hit ? live : true;          // tied to nothing we can find: leave it in
+  }
+  function ttParse(tpl){
+    var out = [], re = /\{([^{}]*)\}/g, m, last = 0;
+    while((m = re.exec(tpl))){
+      if(m.index > last) out.push(tpl.slice(last, m.index));
+      var p = m[1].split('|'); out.push({ text:p[0], ref:(p.length > 1 ? p.slice(1).join('|') : p[0]) });
+      last = re.lastIndex;
+    }
+    if(last < tpl.length) out.push(tpl.slice(last));
+    return out;
+  }
+  // Render a template for the current legend state; null = nothing sensible to say.
+  function ttRender(tpl, st, chart){
+    var toks = ttParse(tpl), parts = [], lead = '', trail = '', i, t;
+    for(i = 0; i < toks.length; i++){ t = toks[i];
+      if(typeof t === 'string'){
+        if(!parts.length) lead += t; else parts[parts.length-1].after += t;
+      } else parts.push({ text:t.text, keep:ttRefLive(t.ref, st, chart), after:'' });
+    }
+    if(!parts.length) return tpl;
+    trail = parts[parts.length-1].after; parts[parts.length-1].after = '';
+    var kept = parts.filter(function(p){ return p.keep; });
+    if(!kept.length) return /[A-Za-z0-9]/.test(lead + trail) ? lead + trail : null;
+    var lastJoin = parts.length > 1 ? parts[parts.length-2].after : '';
+    var s = lead;
+    kept.forEach(function(p, k){
+      if(k){
+        var j = parts[parts.indexOf(p) - 1].after;                 // the joiner just before this piece
+        if(k === kept.length-1 && /^\s*,\s*$/.test(j) && /&|\band\b/.test(lastJoin)) j = lastJoin;
+        s += j;
+      }
+      s += p.text;
+    });
+    return s + trail;
+  }
+  // ---- automatic templates ----
+  var TT_LIST = /(\s+vs\.?\s+|\s+&\s+|\s+and\s+)/i;
+  function ttAutoTitle(title, st){
+    var named = st.ds.filter(function(d){ return d.named && !d.ref; });
+    if(named.length < 2) return null;
+    var segs = title.split(/(\s+[—–]\s+|:\s+)/), si = -1, i;
+    for(i = 0; i < segs.length; i += 2){ if(TT_LIST.test(segs[i])){ si = i; break; } }
+    if(si < 0) return null;
+    var seg = segs[si], post = '';
+    var pm = /^(.*\S)(\s+\([^()]*\))$/.exec(seg);                   // "... (Rebased to 100)"
+    if(pm && !TT_LIST.test(pm[2])){ seg = pm[1]; post = pm[2]; }
+    var isVs = /\svs\.?\s/i.test(seg);
+    var bits = seg.split(isVs ? TT_LIST : /(\s+vs\.?\s+|\s+&\s+|\s+and\s+|,\s+)/i), items = [], joins = [];
+    for(i = 0; i < bits.length; i++){ if(i % 2) joins.push(bits[i]); else items.push(bits[i]); }
+    if(isVs){
+      var lastI = items[items.length-1], cm = /^(.*?)(,\s+.*)$/.exec(lastI);  // "Services, Indexed"
+      if(cm){ items[items.length-1] = cm[1]; post = cm[2] + post; }
+      if(items.some(function(it){ return it.indexOf(',') > -1; })) return null;
+    }
+    function match(item){
+      var w = ttWords(item); if(!w.length) return [];
+      var all = named.filter(function(d){ return w.every(function(x){ return d.words.indexOf(x) > -1; }); });
+      if(all.length) return all;
+      // otherwise the series sharing the most words with the piece (ties all count)
+      var best = 0, sc = named.map(function(d){ var n = w.filter(function(x){ return d.words.indexOf(x) > -1; }).length; if(n > best) best = n; return n; });
+      return best ? named.filter(function(d, k){ return sc[k] === best; }) : [];
+    }
+    var hits = items.map(match);
+    if(hits.some(function(h){ return !h.length; })) return null;
+    // every series the chart opens with must belong to some piece of the title
+    var covered = {}; hits.forEach(function(h){ h.forEach(function(d){ covered[d.i] = 1; }); });
+    if(named.some(function(d){ return d.base && !covered[d.i]; })) return null;
+    // "Full-Time vs Part-Time Employment", "Median & Average Sales Price": words that
+    // trail the last piece but describe every piece are carried to the others.
+    var tail = '', lastW = ttNorm(items[items.length-1]).split(' ');
+    var shorter = items.slice(0, -1).some(function(it){ return ttNorm(it).split(' ').length < lastW.length; });
+    if(shorter && lastW.length > 1){
+      var tw = lastW.slice(1), own = 0, shared = 0;
+      tw.forEach(function(wd){
+        var k = ttWords(wd)[0]; if(!k){ shared++; return; }
+        // a word that describes every piece is in every series' label, or in none of them
+        var n = named.filter(function(d){ return d.base && d.words.indexOf(k) > -1; }).length;
+        var nb = named.filter(function(d){ return d.base; }).length;
+        if(n === 0 || n === nb) shared++; else own++;
+      });
+      if(own && shared) return null;                                // can't tell: leave the title alone
+      if(shared){ tail = ' ' + tw.join(' '); items[items.length-1] = lastW[0]; }
+    }
+    var tpl = segs.slice(0, si).join('');
+    items.forEach(function(it, k){
+      tpl += '{' + it + '|' + hits[k].map(function(d){ return '#' + d.i; }).join('+') + '}';
+      if(k < items.length-1) tpl += joins[k];
+    });
+    // a carried tail must follow whichever piece ends up last, so it sits outside the braces
+    return tpl + tail + post + segs.slice(si+1).join('');
+  }
+  var TT_AXM = /\((?:[^()]*?,\s*)?(left|right)(?:\s+axis)?\)/gi;
+  function ttAutoSub(sub, st){
+    if(st.nBase < 2) return null;
+    var ms = [], m; TT_AXM.lastIndex = 0;
+    while((m = TT_AXM.exec(sub))) ms.push({ side:m[1].toLowerCase(), a:m.index, b:TT_AXM.lastIndex });
+    if(ms.length === 0){                                           // "...; income on the right axis"
+      var om = /\bon (?:the )?(left|right)(?:[- ]hand)?(?:\s+axis)?\b/i.exec(sub);
+      if(om && sub.toLowerCase().split(om[1].toLowerCase()).length === 2) ms.push({ side:om[1].toLowerCase(), a:om.index, b:om.index + om[0].length });
+    }
+    if(ms.length === 1){
+      // one clause is about one axis: it goes when that axis goes
+      var h1 = sub.slice(0, ms[0].a), c1 = Math.max(h1.lastIndexOf(' — '), h1.lastIndexOf(' – '), h1.lastIndexOf('; '));
+      if(c1 < 0) return null;
+      var rest = sub.slice(ms[0].b), c2 = rest.search(/;\s|\s[—–]\s/);
+      var endC = c2 < 0 ? sub.length : ms[0].b + c2;
+      return sub.slice(0, c1) + '{' + sub.slice(c1, endC) + '|@' + ms[0].side + '}' + sub.slice(endC);
+    }
+    if(ms.length !== 2 || ms[0].side === ms[1].side) return null;
+    var between = sub.slice(ms[0].b, ms[1].a);
+    var jm = /^(\s+vs\.?\s+|\s*;\s+|\s+&\s+|\s+and\s+|\s*,\s+|\s+[—–]\s+)/i.exec(between);
+    if(!jm) return null;
+    var head = sub.slice(0, ms[0].a), cut = Math.max(head.lastIndexOf(' — '), head.lastIndexOf(' – '), head.lastIndexOf('; '));
+    var pre = cut < 0 ? '' : head.slice(0, cut + (head.charAt(cut) === ';' ? 2 : 3));
+    return pre + '{' + sub.slice(pre.length, ms[0].b) + '|@' + ms[0].side + '}' + jm[1] +
+           '{' + sub.slice(ms[0].b + jm[1].length, ms[1].b) + '|@' + ms[1].side + '}' + sub.slice(ms[1].b);
+  }
+  // Wording for the current legend state: {t, s}; a null field means "as written".
+  function ttCompute(chart, title, sub){
+    var st = ttState(chart), out = { t:null, s:null, st:st };
+    if(!st.dropped || !st.shown.length) return out;
+    var id = chart.canvas && chart.canvas.id, alt = TITLE_ALTS[id] || {}, one = null;
+    var real = st.shown.filter(function(d){ return !d.ref; });
+    if(alt.one && real.length === 1){
+      Object.keys(alt.one).some(function(k){
+        var kk = k.toLowerCase(), hit = kk.charAt(0) === '#' ? (+kk.slice(1) === real[0].i) : real[0].lc.indexOf(kk) > -1;
+        if(hit) one = alt.one[k]; return hit; });
+    }
+    var tt = (one && one.t != null) ? one.t : null, ss = (one && one.s != null) ? one.s : null;
+    if(tt == null){ var tT = alt.t != null ? alt.t : ttAutoTitle(title, st); if(tT != null) tt = ttRender(tT, st, chart); }
+    if(ss == null){ var sT = alt.s != null ? alt.s : ttAutoSub(sub, st);     if(sT != null) ss = ttRender(sT, st, chart); }
+    if(ss == null && st.oneAxis) ss = sub;                          // still drop "(left axis)" notes
+    if(tt != null){ tt = ttTidy(st.oneAxis ? stripAxisWords(tt) : tt); }
+    if(ss != null){ ss = ttTidy(st.oneAxis ? stripAxisWords(ss) : ss); }
+    out.t = (tt && tt !== ttNorm(title)) ? tt : null;
+    out.s = (ss && ss !== ttNorm(sub)) ? ss : null;
+    return out;
+  }
+  function ttCard(chart){
+    var c = chart && chart.canvas;
+    return (c && c.isConnected && c.closest) ? c.closest('.card,.hero-card') : null;
+  }
+  // Put the card's own wording back (also called before a page redraws its charts).
+  function ttRestore(card){
+    var k = card && card.$egTitles; if(!k) return;
+    var ct = card.querySelector('.ct'), cs = card.querySelector('.cs');
+    if(ct && k.ct != null) ct.innerHTML = k.ct;
+    if(cs && k.cs != null) cs.innerHTML = k.cs;
+    card.$egTitles = null;
+  }
+  function ttSync(chart){
+    var card = ttCard(chart); if(!card) return;
+    var ct = card.querySelector('.ct'), cs = card.querySelector('.cs'); if(!ct && !cs) return;
+    var k = card.$egTitles;
+    var title = k ? k.ctText : (ct ? ttNorm(ct.textContent) : ''), sub = k ? k.csText : (cs ? ttNorm(cs.textContent) : '');
+    var r = ttCompute(chart, title, sub);
+    chart.$egOneAxis = r.st.oneAxis;
+    if(r.t == null && r.s == null){ ttRestore(card); return; }
+    if(!k){ k = card.$egTitles = { ct:ct ? ct.innerHTML : null, cs:cs ? cs.innerHTML : null, ctText:title, csText:sub }; }
+    if(ct){ if(r.t != null) ct.textContent = r.t; else ct.innerHTML = k.ct; }
+    if(cs){ if(r.s != null) cs.textContent = r.s; else cs.innerHTML = k.cs; }
+  }
+  // The title a card was written with (download file names are built from this).
+  function cardTitle(card){
+    var k = card && card.$egTitles; if(k && k.ctText) return k.ctText;
+    var e = card && card.querySelector('.ct'); return e ? ttNorm(e.textContent) : 'chart';
   }
 
   // ---- formatting / data helpers ----
@@ -281,7 +642,7 @@ window.EG = (function () {
 
   // ---- chart registry (kept stable across re-renders) ----
   var charts = [];
-  function reset(){ charts.forEach(function(c){c.destroy();}); charts.length = 0; }
+  function reset(){ charts.forEach(function(c){ ttRestore(ttCard(c)); c.destroy(); }); charts.length = 0; }
   function newChart(id, cfg, meta){
     var el = document.getElementById(id); if(!el) return null;
     if(cfg && cfg.data && cfg.data.labels) cfg.data.labels = collapseMonthly(cfg.data.labels);
@@ -293,6 +654,7 @@ window.EG = (function () {
   // ---- shared chart option builders ----
   var grid = { color:T.grid, drawTicks:false };
   // Add one space between each legend's color circle and its label (less crowded).
+  var exOneAxis = false;   // set while an export chart is being built (see composeExportCanvas)
   function gapLabels(chart){
     var gen = Chart.defaults.plugins.legend.labels && Chart.defaults.plugins.legend.labels.generateLabels;
     var items = (typeof gen === 'function') ? gen(chart) : chart.data.datasets.map(function(ds, i){
@@ -302,6 +664,8 @@ window.EG = (function () {
     // datasets flagged egNoLegend (band edges, a range's second bound) stay off the
     // legend, on screen and in the exports, which build their legend from this too
     items = items.filter(function(it){ var ds = chart.data.datasets[it.datasetIndex]; return !(ds && ds.egNoLegend); });
+    // with one y axis left on a two-axis chart, "(left)" / "(right)" in a label no longer means anything
+    if(chart.$egOneAxis || exOneAxis) items.forEach(function(it){ if(it.text != null) it.text = stripAxisWords(it.text); });
     items.forEach(function(it){ if(it.text != null && String(it.text).charAt(0) !== ' ') it.text = ' ' + it.text; });
     return items;
   }
@@ -572,7 +936,10 @@ window.EG = (function () {
     if(sub){ x.fillStyle=theme.muted; x.font='italic '+(17*sc)+'px '+EXF; x.fillText(sub, padL, 81*sc); }
     var pw=W-padL-padR, ph=H-headerH-footerH;
     var pc=document.createElement('canvas'); pc.width=pw; pc.height=ph;
-    var ec=new Chart(pc, { type:ch.config.type, data:exportData(ch,sc,theme), options:exOpts(ch.config.options, sc, theme, ch.config.type) });
+    exOneAxis = !!ch.$egOneAxis;     // export legend drops "(left)" / "(right)" the same way the page does
+    var ec;
+    try{ ec=new Chart(pc, { type:ch.config.type, data:exportData(ch,sc,theme), options:exOpts(ch.config.options, sc, theme, ch.config.type) }); }
+    finally{ exOneAxis = false; }
     if(ec.draw) ec.draw();
     x.drawImage(pc, padL, headerH);
     ec.destroy();
@@ -587,7 +954,7 @@ window.EG = (function () {
     return out;
   }
   function exportImg(card, ch, theme){
-    var title=(card.querySelector('.ct')||{textContent:'chart'}).textContent.replace(/\s+/g,' ').trim();
+    var title=cardTitle(card);   // file name keeps the card's original title, whatever the legend shows
     composeExportCanvas(card, ch, theme).toBlob(function(b){ saveBlob(slug(title)+theme.suffix+'.png', b); }, 'image/png');
   }
   function exportPng(card, ch){ exportImg(card, ch, EXPORT_DARK); }
@@ -607,7 +974,7 @@ window.EG = (function () {
     return { dataUrl: out.toDataURL('image/png'), width: out.width, height: out.height };
   }
   function exportCsv(card, ch){
-    var title=(card.querySelector('.ct')||{textContent:'chart'}).textContent.trim();
+    var title=cardTitle(card);
     var L=ch.data.labels, ds=ch.data.datasets;
     var rows=[['Date'].concat(ds.map(function(d){return d.label;}))];
     // Floating bars ([start,end], e.g. the jobs waterfall) export as the step size.
@@ -666,6 +1033,7 @@ window.EG = (function () {
     reset:reset, newChart:newChart, baseOpts:baseOpts, baseScales:baseScales, grid:grid, line:line,
     fmtBig:fmtBig, fmtUsd:fmtUsd, fmtPctAxis:fmtPctAxis, fmtPct1:fmtPct1, fmtPct1s:fmtPct1s, fmtPct2:fmtPct2, fmtIdx:fmtIdx, fmtMonths:fmtMonths, fmtMillions:fmtMillions, fmtUnitsK:fmtUnitsK, fmtRatio:fmtRatio,
     singleOpts:singleOpts, dualOpts:dualOpts,
-    renderKpis:renderKpis, boot:boot, exportPngDataUrl:exportPngDataUrl };
+    renderKpis:renderKpis, boot:boot, exportPngDataUrl:exportPngDataUrl,
+    titlesFor:ttCompute };
   return EG;
 })();
