@@ -58,6 +58,7 @@ window.EG = (function () {
     function anchorXTicks(scale){
       try{
         if(!scale || typeof scale.isHorizontal !== 'function' || !scale.isHorizontal()) return;
+        scale.$edgeLab = null;                                     // see padEdgeLabels()
         var ticks = scale.ticks; if(!ticks || ticks.length < 3) return;
         var o = scale.options && scale.options.ticks; if(!o) return;
         if(o.autoSkip !== false) o.autoSkip = false;               // we do the thinning
@@ -105,7 +106,9 @@ window.EG = (function () {
               if(!mstride) mstride = mneed;
             }
           }
-          for(i = cn-1; i >= 0; i -= mstride) ticks[cand[i]].label = mtxt[i];   // newest month first
+          var firstShown = cn-1;
+          for(i = cn-1; i >= 0; i -= mstride){ ticks[cand[i]].label = mtxt[i]; firstShown = i; }   // newest month first
+          scale.$edgeLab = { n:n, last:cand[cn-1], lastTxt:mtxt[cn-1], first:cand[firstShown], firstTxt:mtxt[firstShown] };
           return;
         }
         var ctx = scale.ctx, prev = ctx.font, wide = 0;
@@ -132,6 +135,32 @@ window.EG = (function () {
       }catch(e){ /* tick cosmetics must never break a chart */ }
     }
     Chart.defaults.scales.category.afterTickToLabelConversion = anchorXTicks;
+
+    // On a daily/weekly axis the month marks sit a few points in from each end
+    // ('Dec 26' is drawn at Dec 1, days before the last point), while the end ticks
+    // themselves are blank. Chart.js sizes the axis's side padding from the end
+    // ticks only, so it reserves nothing and the newest label ran off the right
+    // edge whenever no right-hand y axis happened to make room (single-axis charts,
+    // or a dual-axis chart with the right axis toggled off). Reserve what the
+    // outermost drawn labels actually need.
+    function padEdgeLabels(scale){
+      try{
+        var e = scale.$edgeLab; if(!e || !scale.isHorizontal() || e.n < 2) return;
+        var o = scale.options.ticks, f = o && o.font, size = (f && f.size) || Chart.defaults.font.size || 12;
+        var W = scale.width; if(!W) return;
+        var cx = scale.ctx, pf = cx.font;
+        cx.font = (f && f.weight ? f.weight+' ' : '') + size + 'px ' +
+                  ((f && f.family) || Chart.defaults.font.family || 'sans-serif');
+        var wl = cx.measureText(e.lastTxt).width, wf = cx.measureText(e.firstTxt).width;
+        cx.font = pf;
+        var slack = Math.max(3, size*0.3);
+        var needR = wl/2 + slack - (e.n-1-e.last)/(e.n-1) * W;
+        var needL = wf/2 + slack - e.first/(e.n-1) * W;
+        if(needR > (scale.paddingRight||0)) scale.paddingRight = Math.ceil(needR);
+        if(needL > (scale.paddingLeft||0))  scale.paddingLeft  = Math.ceil(needL);
+      }catch(err){ /* tick cosmetics must never break a chart */ }
+    }
+    Chart.defaults.scales.category.afterFit = padEdgeLabels;
 
     // Vertical event lines at named dates (e.g. debt-trillion crossings, QE/QT).
     // Per-chart config via options.plugins.verticalEventLines = {events, origDates}.
