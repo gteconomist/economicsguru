@@ -1,5 +1,5 @@
 {
-  "build_time": "2026-12-07T12:14:33.297611Z",
+  "build_time": "2026-12-07T13:54:27.768569Z",
   "checked_date": "2026-12-07",
   "stale_count": 0,
   "stale": [],
@@ -449,8 +449,8 @@
     },
     "treasuries.json": {
       "status": "ok",
-      "latest": "2026-12-06",
-      "age_days": 1,
+      "latest": "2026-12-07",
+      "age_days": 0,
       "max_age_days": 6,
       "build_age_days": 0,
       "note": "Daily H.15 yields; 6d covers a long holiday weekend.",
@@ -459,14 +459,14 @@
       "watch": {
         "fed_target_upper": {
           "status": "ok",
-          "latest": "2026-12-06",
-          "age_days": 1,
+          "latest": "2026-12-07",
+          "age_days": 0,
           "max_age_days": 6
         },
         "fed_target_lower": {
           "status": "ok",
-          "latest": "2026-12-06",
-          "age_days": 1,
+          "latest": "2026-12-07",
+          "age_days": 0,
           "max_age_days": 6
         },
         "fed_outlook.market_asof": {
