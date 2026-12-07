@@ -463,8 +463,8 @@
           "slug": "commodities",
           "title": "Commodities — Metals & Energy",
           "nav": "Commodities",
-          "subtitle": "Gold and silver, the gold/silver ratio, WTI vs Brent crude, Henry Hub natural gas, platinum, and an energy-vs-metals composite. Daily spot via Kitco/MetalPriceAPI and FRED.",
-          "card": "Gold & silver, gold/silver ratio, WTI vs Brent, natural gas, platinum, energy-vs-metals composite.",
+          "subtitle": "Gold and silver, the gold/silver ratio, Bitcoin vs. gold, WTI vs Brent crude, Henry Hub natural gas, platinum, and an energy-vs-metals composite. Daily spot via Kitco/MetalPriceAPI, FRED and Coinbase.",
+          "card": "Gold & silver, gold/silver ratio, Bitcoin vs. gold, WTI vs Brent, natural gas, platinum, energy-vs-metals composite.",
           "data": "/data/commodities.json",
           "module": "rates",
           "page": "commodities",
@@ -478,7 +478,9 @@
             "brent",
             "natural gas",
             "commodities",
-            "gold silver ratio"
+            "gold silver ratio",
+            "bitcoin",
+            "crypto"
           ]
         }
       ]

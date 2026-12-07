@@ -217,6 +217,16 @@ jobs:
           fi
           python scripts/fetch_commodities.py
 
+      # Bitcoin (FRED CBBTCUSD) for the Bitcoin vs. Gold chart. The step above is
+      # skipped on push events, so this updates only the bitcoin series inside
+      # the existing data/commodities.json -- FRED only, no MetalPriceAPI call.
+      - name: Refresh Bitcoin (FRED) in commodities.json on push runs
+        if: github.event_name == 'push'
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        continue-on-error: true
+        run: python scripts/fetch_commodities.py --bitcoin-only
+
       - name: Refresh Equities data from Yahoo Finance + FRED
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}

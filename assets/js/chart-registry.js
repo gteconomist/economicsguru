@@ -1502,6 +1502,16 @@ window.EG_CHART_REGISTRY = {
           series:[]
         },
         {
+          key:'cmd-bitcoin-gold', canvas:'cCmBitcoinGold',
+          title:'Bitcoin vs. Gold',
+          subtitle:'Bitcoin price in dollars (left axis) vs. gold spot, $/oz (right axis)',
+          source:'Source: Coinbase via FRED — CBBTCUSD (Bitcoin); London Fix via Kitco + MetalPriceAPI (gold).',
+          series:[
+            {key:'bitcoin', label:'Bitcoin ($, left)'},
+            {key:'gold',    label:'Gold ($/oz, right)'}
+          ]
+        },
+        {
           key:'cmd-crude', canvas:'cCmCrude',
           title:'Crude Oil — WTI vs. Brent',
           subtitle:'Spot prices, $/barrel — US vs. international benchmark',

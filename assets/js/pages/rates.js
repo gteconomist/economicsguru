@@ -326,6 +326,18 @@ window.EG_PAGES.commodities = function (data, EG) {
       EG.line(rtAlign(gold, data.silver), RT_SILVER, { label:'Silver ($/oz, right)', borderWidth:2.2, tension:.15, spanGaps:true, yAxisID:'y1' })
     ]}, options:EG.dualOpts(rtUsd, 'Gold', rtUsd, 'Silver') });
 
+    // 1b. Bitcoin vs. gold -- dual axis (Bitcoin left, gold right). Bitcoin trades
+    //     seven days a week, so its dates are the basis and gold spans the gaps.
+    //     Toggle gold off in the legend and the autoYAxes plugin drops its axis.
+    var btc=rd('bitcoin');
+    if (btc.length) {
+      var lb=btc.map(function(r){return EG.lab(r[0]);});
+      EG.newChart('cCmBitcoinGold', { type:'line', data:{ labels:lb, datasets:[
+        EG.line(btc.map(function(r){return r[1];}), ORANGE, { label:'Bitcoin ($, left)', borderWidth:2.5, tension:.15, yAxisID:'y' }),
+        EG.line(rtAlign(btc, data.gold), YELLOW, { label:'Gold ($/oz, right)', borderWidth:2.2, tension:.15, spanGaps:true, yAxisID:'y1' })
+      ]}, options:EG.dualOpts(function(v){ return v==null?'n/a':'$'+Math.round(v).toLocaleString('en-US'); }, 'Bitcoin', rtUsd, 'Gold') });
+    }
+
     // 2. Gold/silver ratio + bands
     var gs=rd('gs_ratio'); var lgs=gs.map(function(r){return EG.lab(r[0]);});
     EG.newChart('cCmGsRatio', { type:'line', data:{ labels:lgs, datasets:[

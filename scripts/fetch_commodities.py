@@ -2,7 +2,8 @@
 """
 Fetch commodities prices: precious metals (gold, silver, platinum) from a
 Kitco/London-Fix CSV baseline + MetalPriceAPI live spot, plus energy
-(WTI, Brent, Henry Hub natural gas) from FRED. Write data/commodities.json.
+(WTI, Brent, Henry Hub natural gas) from FRED, plus Bitcoin (Coinbase, via
+FRED). Write data/commodities.json.
 
 Why this mix of sources
 -----------------------
@@ -26,6 +27,7 @@ Series
     DCOILWTICO         WTI Crude Oil Spot, $/bbl (Cushing OK)   1986-
     DCOILBRENTEU       Brent Crude Oil Spot, $/bbl (Europe)     1987-
     DHHNGSP            Henry Hub Natural Gas Spot, $/MMBtu      1997-
+    CBBTCUSD           Coinbase Bitcoin, USD (7-day daily)      2014-12-
   CSV baseline + MetalPriceAPI /latest
     gold               London PM Fix, $/oz                      1975-
     silver             London Fix, $/oz                         1984-
@@ -37,6 +39,16 @@ data/commodities.json -- chart-ready [YYYY-MM-DD, value] pair lists. KPIs
 (latest level + 1-day delta in level + percent). Gold/silver ratio is
 computed against dates where both are present. Provenance metadata flags
 whether the CSV baseline was loaded and whether MetalPriceAPI succeeded.
+
+Bitcoin (Bitcoin vs. Gold chart, cmd-bitcoin-gold)
+--------------------------------------------------
+The main run is gated in refresh.yml to schedule/workflow_dispatch events (it
+spends a MetalPriceAPI call). So that Bitcoin does not wait for the once-a-day
+cron, `--bitcoin-only` re-reads the existing data/commodities.json, replaces
+just the `bitcoin` series and its KPI from FRED, and writes the file back --
+no MetalPriceAPI call, nothing else touched (build_time included). refresh.yml
+runs that mode on push events. A failed Bitcoin fetch never blocks the rest:
+the previous series is carried forward from the existing JSON.
 
 Environment variables
 ---------------------
@@ -106,6 +118,54 @@ def fetch_fred(series_id):
         out.append((o["date"], val))
     out.sort()
     return out
+
+
+# ---------- Bitcoin (FRED CBBTCUSD) ----------
+BITCOIN_SERIES = "CBBTCUSD"
+
+
+def _existing_payload():
+    """The data/commodities.json already on disk, or {} if absent/unreadable."""
+    try:
+        return json.loads(OUT_PATH.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def fetch_bitcoin(previous=None):
+    """Return [[YYYY-MM-DD, usd], ...] for Coinbase Bitcoin. On any failure, or
+    an implausibly short answer, fall back to `previous` (the series already in
+    data/commodities.json) so the chart keeps its history."""
+    previous = previous or []
+    try:
+        pairs = fetch_fred(BITCOIN_SERIES)
+    except Exception as e:                                  # noqa: BLE001
+        print(f"    bitcoin fetch failed ({e}); keeping {len(previous)} existing rows",
+              file=sys.stderr)
+        return previous
+    pairs = [(d, v) for d, v in pairs if v > 0]
+    if len(pairs) < max(1000, int(len(previous) * 0.9)):
+        print(f"    bitcoin: only {len(pairs)} rows from FRED; keeping "
+              f"{len(previous)} existing rows", file=sys.stderr)
+        return previous
+    return to_label_pairs(pairs, 2)
+
+
+def bitcoin_only():
+    """Refresh just the bitcoin series inside the existing commodities.json."""
+    payload = _existing_payload()
+    if not payload:
+        print("  no existing data/commodities.json; nothing to update", file=sys.stderr)
+        return
+    btc = fetch_bitcoin(payload.get("bitcoin"))
+    if not btc:
+        print("  no bitcoin data available; file left unchanged", file=sys.stderr)
+        return
+    payload["bitcoin"] = btc
+    payload.setdefault("kpis", {})["bitcoin"] = kpi_daily([(d, v) for d, v in btc], 2, "$")
+    OUT_PATH.write_text(json.dumps(payload, separators=(",", ":")))
+    print(f"Wrote {OUT_PATH}: bitcoin {len(btc)} obs ({btc[0][0]} -> {btc[-1][0]})",
+          file=sys.stderr)
 
 
 # ---------- MetalPriceAPI ----------
@@ -317,6 +377,12 @@ def main():
         print(f"  {col:8} ({sid:14}) {len(fred[col]):>6} rows  ({first_d} -> {last_d})",
               file=sys.stderr)
 
+    print("Fetching Bitcoin (FRED CBBTCUSD)...", file=sys.stderr)
+    bitcoin = fetch_bitcoin(_existing_payload().get("bitcoin"))
+    if bitcoin:
+        print(f"  bitcoin  ({BITCOIN_SERIES:14}) {len(bitcoin):>6} rows  "
+              f"({bitcoin[0][0]} -> {bitcoin[-1][0]})", file=sys.stderr)
+
     print("Loading precious-metals CSV baseline...", file=sys.stderr)
     baseline = load_metals_csv()
     csv_loaded = any(baseline[m] for m in baseline)
@@ -362,6 +428,7 @@ def main():
         "brent":    to_label_pairs(cap_history(fred["brent"],      HIST_YEARS), 2),
         "natgas":   to_label_pairs(cap_history(fred["natgas"],     HIST_YEARS), 3),
         "gs_ratio": [[d, v] for d, v in cap_history([(r[0], r[1]) for r in gs_ratio], HIST_YEARS)],
+        "bitcoin":  bitcoin,
     }
 
     # ---- KPIs ----
@@ -372,6 +439,7 @@ def main():
         "gs_ratio": kpi_daily([(r[0], r[1]) for r in gs_ratio], 2, ":1"),
         "wti":      kpi_daily(fred["wti"],        2, "$/bbl"),
         "brent":    kpi_daily(fred["brent"],      2, "$/bbl"),
+        "bitcoin":  kpi_daily([(d, v) for d, v in bitcoin], 2, "$"),
     }
 
     latest_label = max((p[-1][0] for p in [out_pairs["gold"], out_pairs["wti"],
@@ -412,7 +480,10 @@ def main():
 
 if __name__ == "__main__":
     try:
-        main()
+        if "--bitcoin-only" in sys.argv[1:]:
+            bitcoin_only()
+        else:
+            main()
     except (error.URLError, RuntimeError) as e:
         print(f"FETCH FAILED: {e}", file=sys.stderr)
         sys.exit(1)

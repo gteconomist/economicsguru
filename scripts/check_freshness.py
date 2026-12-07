@@ -83,7 +83,11 @@ TOLERANCES = {
                                      "fed_outlook.sep_asof": 105}),
     "equities.json":     dict(max_age_days=6,   note="Daily index closes."),
     "commodities.json":  dict(max_age_days=8,   cron_only=True,
-                              note="Daily, but metals only refresh once/day on the native cron (MetalPriceAPI free tier)."),
+                              note="Daily, but metals only refresh once/day on the native cron (MetalPriceAPI free tier).",
+                              # bitcoin (FRED CBBTCUSD, 7-day daily, ~1d lag) refreshes on every
+                              # run and would otherwise make this file look fresh on its own, so
+                              # gold keeps the file's 8d tolerance explicitly.
+                              watch={"bitcoin": 6, "gold": 8}),
 
     # ---- weekly -----------------------------------------------------------
     # The file-level check here is satisfied by the daily/weekly FRED rate
