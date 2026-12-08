@@ -1,6 +1,19 @@
 {
  "releases": [
   {
+   "id": "nfib",
+   "name": "NFIB Small Business Optimism",
+   "period": "Nov 2026",
+   "period_key": [
+    2026,
+    11
+   ],
+   "value": "95.2",
+   "url": "/industry/surveys/#cIndSurveysNfibOptimism",
+   "where": "Growth › Business Surveys",
+   "seen": "2026-12-08"
+  },
+  {
    "id": "jobs",
    "name": "Jobs Report",
    "period": "Nov 2026",
@@ -232,19 +245,6 @@
    "value": "3.7% YoY",
    "url": "/inflation/cpi/",
    "where": "Inflation › CPI",
-   "seen": "2026-11-10"
-  },
-  {
-   "id": "nfib",
-   "name": "NFIB Small Business Optimism",
-   "period": "Oct 2026",
-   "period_key": [
-    2026,
-    10
-   ],
-   "value": "97.8",
-   "url": "/industry/surveys/#cIndSurveysNfibOptimism",
-   "where": "Growth › Business Surveys",
    "seen": "2026-11-10"
   },
   {
