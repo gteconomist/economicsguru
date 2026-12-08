@@ -173,6 +173,14 @@ jobs:
         continue-on-error: true
         run: python scripts/fetch_leading.py
 
+      # Fitch U.S. Auto ABS 60+ day delinquencies (prime / subprime). Read from the
+      # public Infogram embed behind Fitch's Auto Indices page (full history, current
+      # vintage); rewrites data/historical/fitch_auto_abs_delinquency.csv when it
+      # changes. No key needed. Must run BEFORE fetch_consumer.py.
+      - name: Refresh Fitch auto ABS delinquencies
+        continue-on-error: true
+        run: python scripts/fetch_fitch_auto_abs.py
+
       - name: Refresh Consumer data from FRED + manual CSVs
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
@@ -432,7 +440,8 @@ jobs:
               data/historical/challenger_layoffs.csv \
               data/historical/nyfed_recent_grads.csv \
               data/historical/atlfed_mpt_path.csv \
-              data/historical/baker_hughes_oil_rigs.csv; do
+              data/historical/baker_hughes_oil_rigs.csv \
+              data/historical/fitch_auto_abs_delinquency.csv; do
             if [[ -f "$f" && -n "$(git status --porcelain "$f")" ]]; then
               changed="$changed $f"
             fi

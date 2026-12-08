@@ -162,7 +162,11 @@ TOLERANCES = {
     "consumer.json":     dict(max_age_days=48,
                               note="Conference Board confidence prints the last Tuesday of the SAME month; UMich mid-month.",
                               watch={"debt.credit_card":        145,  # NY Fed HHDC, quarterly, ~6wk after quarter end
-                                     "delinquency.credit_card": 145}),
+                                     "delinquency.credit_card": 145,
+                                     # Fitch auto ABS 60+ DQ: monthly, labeled by index month (one
+                                     # month after collections), updated on Fitch's Infogram embed
+                                     # a few weeks after month end; see fetch_fitch_auto_abs.py.
+                                     "auto_abs.subprime":       75}),
     # The EHIs do NOT follow the quarterly formula used elsewhere in this table.
     # They are released three times a year -- February, May and September -- so
     # the longest gap between releases is May->September, four months, not
