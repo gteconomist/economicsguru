@@ -19,6 +19,7 @@ stamped date is the release day.
 
 Run from the repo root:  python scripts/update_release_log.py
 Optional:  --date YYYY-MM-DD   (stamp a specific date; used to seed from history)
+           --seed ID=YYYY-MM-DD (one-time: date a newly added release that has none)
            --data-dir PATH     (read the data/*.json payloads from elsewhere)
 Output: data/releases.json
 """
@@ -49,11 +50,30 @@ RELEASES = [
     ("income",    "consumer.json",               "pi_mom",            "Personal Income & Spending",      "income",   "/consumer/income-spending-debt/",    "Consumer › Income & Spending"),
     ("umich",     "consumer.json",               "umich_sentiment",   "UMich Consumer Sentiment",        "index1",   "/consumer/retail-confidence/#cCsUmich","Consumer › Retail & Confidence"),
     ("cb",        "consumer.json",               "cb_confidence",     "Conference Board Confidence",     "index1",   "/consumer/retail-confidence/#cCsConfBoard",   "Consumer › Retail & Confidence"),
+    ("credit",    "consumer.json",               "@credit_change",    "Consumer Credit (G.19)",          "usd_bn",   "/consumer/income-spending-debt/#cCsCreditChange", "Consumer › Income & Spending"),
     ("existing",  "housing_existing.json",       "sales",             "Existing Home Sales",             "millions", "/housing/existing/",                 "Housing › Existing"),
     ("newhomes",  "housing_new.json",            "sales",             "New Home Sales",                  "thousands","/housing/new-homes/",                "Housing › New Homes"),
     ("nahb",      "housing_new.json",            "nahb_hmi",          "NAHB Housing Market Index",       "index0",   "/housing/new-homes/#cNhNahbHmi",          "Housing › New Homes"),
     ("permits",   "housing_permits.json",        "permits_total",     "Building Permits & Starts",       "permits",  "/housing/permits-starts/",           "Housing › Permits & Starts"),
 ]
+
+
+def _credit_change(d):
+    """Fed G.19 headline: monthly change in total consumer credit, $ millions.
+    Derived from the revolving + nonrevolving level series (FRED REVOLSL, NONREVSL)."""
+    rev = [r for r in (d.get("revolving") or []) if r[1] is not None]
+    non = dict((r[0], r[1]) for r in (d.get("nonrevolving") or []) if r[1] is not None)
+    if len(rev) < 2:
+        return None, None
+    (p0, r0), (p1, r1) = rev[-2], rev[-1]
+    if p0 not in non or p1 not in non:
+        return None, None
+    return p1, (r1 + non[p1]) - (r0 + non[p0])
+
+
+# KPI keys starting with "@" are computed here from the payload's series rather
+# than read from its kpis block.
+DERIVED = {"@credit_change": _credit_change}
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 MON_IX = {m.lower(): i + 1 for i, m in enumerate(MONTHS)}
@@ -103,6 +123,7 @@ def fmt(kind, v):
     if kind == "millions":  return "%.2fM annual rate" % half_up(v / 1e6, 2)
     if kind == "thousands": return "{:,}K annual rate".format(int(half_up(v)))
     if kind == "permits":   return "{:,}K permits".format(int(half_up(v)))
+    if kind == "usd_bn":    return "%s$%.1fB MoM" % ("-" if half_up(v / 1000.0, 1) < 0 else "+", abs(half_up(v / 1000.0, 1)))
     if kind == "index0":    return "%d" % int(half_up(v))
     if kind == "index1":    return "%.1f" % half_up(v, 1)
     return str(v)
@@ -116,7 +137,7 @@ def today_eastern():
         return (dt.datetime.utcnow() - dt.timedelta(hours=5)).date()
 
 
-def update(log, data_dir, stamp, first_run_unknown=True):
+def update(log, data_dir, stamp, first_run_unknown=True, seed=None):
     """Mutates log (dict id -> entry). Returns True if anything changed."""
     changed = False
     cache = {}
@@ -129,16 +150,24 @@ def update(log, data_dir, stamp, first_run_unknown=True):
         d = cache[fname]
         if not d:
             continue
-        k = (d.get("kpis") or {}).get(key) or {}
-        period = k.get("label") or d.get("latest_label")
-        value = k.get("value")
+        if key in DERIVED:
+            try:
+                period, value = DERIVED[key](d)
+            except Exception:
+                period, value = None, None
+        else:
+            k = (d.get("kpis") or {}).get(key) or {}
+            period = k.get("label") or d.get("latest_label")
+            value = k.get("value")
         pk = period_key(period)
         if pk is None or value is None:
             continue
         old = log.get(rid)
         entry = {"id": rid, "name": name, "period": period_label(period), "period_key": list(pk),
                  "value": fmt(kind, float(value)), "url": url, "where": where}
-        if old is None:
+        if rid in (seed or {}) and not (old or {}).get("seen"):
+            entry["seen"] = seed[rid]           # one-time: give a newly tracked release its real date
+        elif old is None:
             entry["seen"] = None if first_run_unknown else stamp
         elif list(pk) > list(old.get("period_key") or [0, 0]):
             entry["seen"] = stamp
@@ -155,6 +184,8 @@ def main():
     ap.add_argument("--date")
     ap.add_argument("--data-dir", default=str(ROOT / "data"))
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--seed", action="append", default=[], metavar="ID=YYYY-MM-DD",
+                    help="release date for a newly added release that has none logged yet")
     a = ap.parse_args()
     out = pathlib.Path(a.out)
     stamp = a.date or today_eastern().isoformat()
@@ -162,7 +193,8 @@ def main():
         log = {e["id"]: e for e in json.loads(out.read_text()).get("releases", [])}
     except Exception:
         log = {}
-    if not update(log, pathlib.Path(a.data_dir), stamp):
+    seed = dict(x.split("=", 1) for x in a.seed)
+    if not update(log, pathlib.Path(a.data_dir), stamp, seed=seed):
         print("release log: no new periods")
         return
     order = {r[0]: i for i, r in enumerate(RELEASES)}
