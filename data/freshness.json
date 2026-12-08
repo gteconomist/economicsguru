@@ -1,5 +1,5 @@
 {
-  "build_time": "2026-12-08T19:06:28.053618Z",
+  "build_time": "2026-12-08T22:10:50.458389Z",
   "checked_date": "2026-12-08",
   "stale_count": 0,
   "stale": [],
@@ -49,6 +49,12 @@
           "latest": "2026-09-30",
           "age_days": 69,
           "max_age_days": 145
+        },
+        "auto_abs.subprime": {
+          "status": "ok",
+          "latest": "2026-10-31",
+          "age_days": 38,
+          "max_age_days": 75
         }
       }
     },
@@ -190,8 +196,8 @@
     },
     "government.json": {
       "status": "ok",
-      "latest": "2026-12-04",
-      "age_days": 4,
+      "latest": "2026-12-07",
+      "age_days": 1,
       "max_age_days": 20,
       "build_age_days": 0,
       "note": "Treasury Fiscal Data updates near-daily; Monthly Treasury Statement ~day 8.",
