@@ -290,6 +290,18 @@ window.EG_PAGES.surveys = function (data, EG) {
 
     // 8. NFIB single most important problem — doughnut of latest survey
     var probs = nf.problems_latest || [];
+    // Survey month into the subtitle (card and embed alike) so the page, the
+    // PNG exports and the PowerPoint plugin all say which month the pie shows.
+    // The pie stays on the last COMPLETE survey, so this can trail the
+    // Optimism chart by a month on release morning.
+    (function(){
+      var cv=document.getElementById('cIndSurveysNfibProblems'), card=cv&&cv.closest('.card,.hero-card'), cs=card&&card.querySelector('.cs');
+      var pm=String(nf.problems_month||'').split('-');
+      if(!cs || pm.length<2 || !+pm[1]) return;
+      var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      if(!cs.$base) cs.$base=cs.textContent.replace(/^[A-Z][a-z]{2} \d{4} survey\s*\u00b7\s*/,'');
+      cs.textContent=M[+pm[1]-1]+' '+pm[0]+' survey \u00b7 '+cs.$base;
+    })();
     var PAL = [GOLD, YELLOW, ORANGE, ELEC, IND_KHAKI, LIME, IND_SILVER, IND_TEALLT, '#9C5C44', '#C8C2A8'];
     EG.newChart('cIndSurveysNfibProblems', { type:'doughnut', data:{
       labels: probs.map(function(p){ return p.label; }),

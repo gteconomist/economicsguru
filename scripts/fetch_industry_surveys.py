@@ -270,11 +270,27 @@ def _read_csv_series(path, value_columns):
     return out
 
 
-def _last_csv_row(path):
+def _last_csv_row(path, require=None):
     """Return the most-recent row of a canonical CSV as a dict {col: str_value},
-    or None if the file is missing/empty. Used by the NFIB problems pie."""
+    or None if the file is missing/empty. Used by the NFIB problems pie.
+
+    require: optional list of columns that must ALL hold a number for a row
+    to count. Found 2026-12-08: the Nov 2026 NFIB row landed with only
+    labor_quality filled (the release-morning page named one problem), and
+    the pie drew one 24% slice plus a 76% "Other". With require set, a
+    partial month is skipped and the pie stays on the last complete survey
+    until the rest of the row is filled in."""
     if not path.exists():
         return None
+
+    def _complete(row):
+        for col in (require or []):
+            try:
+                float((row.get(col) or "").strip())
+            except ValueError:
+                return False
+        return True
+
     rows = []
     with path.open() as f:
         reader = csv.DictReader(f)
@@ -282,6 +298,9 @@ def _last_csv_row(path):
             m = _normalize_month((row.get("month") or "").strip())
             if not m:
                 continue
+            if not _complete(row):
+                continue
+            row["month"] = m
             rows.append((m, row))
     if not rows:
         return None
@@ -1346,6 +1365,19 @@ def main():
          "labor_costs", "poor_sales", "insurance", "regulations",
          "competition", "interest_rates"])
 
+    # Pie uses the newest month with all nine problem shares present; a
+    # half-filled release-morning row is skipped (see _last_csv_row).
+    nfib_problem_row = _last_csv_row(NFIB_CSV, require=[
+        "taxes", "labor_quality", "inflation", "labor_costs", "poor_sales",
+        "insurance", "regulations", "competition", "interest_rates"])
+    if nfib_problem_row and nfib["optimism"]:
+        newest = nfib["optimism"][-1][0]
+        newest = newest if isinstance(newest, str) else str(newest)
+        if not newest.startswith(nfib_problem_row["month"]):
+            print(f"  NFIB WARNING: problems pie is on {nfib_problem_row['month']} "
+                  f"-- newest row ({newest[:7]}) is missing problem shares",
+                  file=sys.stderr)
+
     cass_level = cass["index_level"]
     cass_yoy   = _yoy_pct(cass_level)
 
@@ -1414,8 +1446,8 @@ def main():
         "nfib_sbet": {
             "optimism":     _to_iso_pairs(nfib["optimism"],     decimals=1),
             "uncertainty":  _to_iso_pairs(nfib["uncertainty"],  decimals=0),
-            "problems_latest": _nfib_problems_snapshot(
-                _last_csv_row(NFIB_CSV)),
+            "problems_latest": _nfib_problems_snapshot(nfib_problem_row),
+            "problems_month": (nfib_problem_row or {}).get("month"),
         },
 
         "loaded": loaded,
