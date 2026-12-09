@@ -65923,6 +65923,10 @@
     [
       "2026-10-01",
       102.3
+    ],
+    [
+      "2026-11-01",
+      105.4
     ]
   ],
   "price_income_ratio": [
@@ -68790,9 +68794,9 @@
       "label": "2026-03-01"
     },
     "affordability": {
-      "value": 102.3,
-      "delta": -3.1,
-      "label": "2026-10-01"
+      "value": 105.4,
+      "delta": 3.1,
+      "label": "2026-11-01"
     },
     "price_income_ratio": {
       "value": 4.66,
@@ -68801,7 +68805,7 @@
     }
   },
   "latest_label": "2026-11-27",
-  "build_time": "2026-12-08T19:03:50Z",
+  "build_time": "2026-12-09T19:04:13Z",
   "csv_rows_appended_this_run": 0,
   "tavily_scrape_succeeded": true,
   "eff_rate_succeeded": true,
@@ -68812,9 +68816,9 @@
   "mba_history_rows": 1926,
   "hai_csv_loaded": true,
   "hai_csv_rows": 550,
-  "hai_csv_rows_appended_this_run": 0,
-  "hai_scrape_succeeded": false,
-  "hai_scrape_source": null,
+  "hai_csv_rows_appended_this_run": 1,
+  "hai_scrape_succeeded": true,
+  "hai_scrape_source": "FRED FIXHAI",
   "hai_factor_window_months": 36,
   "hai_basis": "NAR Housing Affordability Index, seasonally adjusted in-house using monthly factors derived from the historical SA/NSA overlap. Trailing months from the NAR press release via Tavily.",
   "price_income_ratio_rows": 224,
