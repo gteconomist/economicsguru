@@ -9049,6 +9049,10 @@
     [
       "2026-09",
       -0.53
+    ],
+    [
+      "2026-11",
+      -0.7
     ]
   ],
   "avg_weekly_hours": [
@@ -50400,10 +50404,10 @@
       "label": "2026-11"
     },
     "real_ahe_yoy": {
-      "value": -0.53,
-      "delta": -0.27,
+      "value": -0.7,
+      "delta": -0.17,
       "unit": "pp",
-      "label": "2026-09"
+      "label": "2026-11"
     },
     "openings": {
       "value": 7739.0,
@@ -50434,7 +50438,7 @@
   "ces_latest": "2026-11",
   "cps_latest": "2026-11",
   "jolts_latest": "2026-10",
-  "build_time": "2026-12-04T13:48:36Z",
+  "build_time": "2026-12-10T14:02:53Z",
   "challenger_latest": "2026-11",
   "notice": "The BLS Employment Situation release for October 2025 is missing from the source data. Charts skip the missing month; month-over-month changes are not shown for the month immediately following."
 }
