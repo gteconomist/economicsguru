@@ -4753,6 +4753,10 @@
     [
       "2026-09-01",
       2.78
+    ],
+    [
+      "2026-11-01",
+      3.03
     ]
   ],
   "kpis": {
@@ -4777,9 +4781,9 @@
       "label": "2026-10"
     },
     "cpi_rent_yoy": {
-      "value": 2.78,
-      "delta": 0.03,
-      "label": "2026-09"
+      "value": 3.03,
+      "delta": 0.25,
+      "label": "2026-11"
     }
   },
   "latest_label": "2026-11",
@@ -4787,6 +4791,6 @@
   "al_source": "apartment_list",
   "al_release": "2026-11",
   "zori_latest": "2026-10",
-  "cpi_rent_latest": "2026-10",
-  "build_time": "2026-12-02T11:47:34Z"
+  "cpi_rent_latest": "2026-11",
+  "build_time": "2026-12-10T19:03:06Z"
 }
