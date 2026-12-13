@@ -28677,7 +28677,7 @@
       ],
       [
         "1992-11-01",
-        -0.08
+        -0.07
       ],
       [
         "1992-12-01",
@@ -29021,7 +29021,7 @@
       ],
       [
         "2000-01-01",
-        0.02
+        0.03
       ],
       [
         "2000-02-01",
@@ -29225,7 +29225,7 @@
       ],
       [
         "2004-04-01",
-        0.06
+        0.07
       ],
       [
         "2004-05-01",
@@ -30245,7 +30245,7 @@
       ],
       [
         "2025-07-01",
-        0.02
+        0.03
       ],
       [
         "2025-08-01",
@@ -30313,7 +30313,7 @@
       ],
       [
         "2026-12-01",
-        -0.92
+        -0.95
       ]
     ],
     "ism_no": [
@@ -52693,5 +52693,5 @@
     "spread"
   ],
   "source_note": "The Conference Board Composite Indexes of Leading, Coincident & Lagging Indicators (2016=100, SA) + Leading Credit Index. Components: standardized 6-month change (contribution proxy); 9 from FRED/in-house, LCI from The Conference Board.",
-  "build_time": "2026-12-12T06:26:45Z"
+  "build_time": "2026-12-13T05:08:48Z"
 }
