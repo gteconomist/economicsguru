@@ -1,5 +1,5 @@
 {
-  "build_time": "2026-12-14T14:13:58.865537Z",
+  "build_time": "2026-12-14T19:08:07.496967Z",
   "checked_date": "2026-12-14",
   "stale_count": 1,
   "stale": [
@@ -152,8 +152,8 @@
     },
     "equities.json": {
       "status": "ok",
-      "latest": "2026-12-11",
-      "age_days": 3,
+      "latest": "2026-12-14",
+      "age_days": 0,
       "max_age_days": 6,
       "build_age_days": 0,
       "note": "Daily index closes.",
@@ -479,8 +479,8 @@
         },
         "fed_outlook.market_asof": {
           "status": "ok",
-          "latest": "2026-12-10",
-          "age_days": 4,
+          "latest": "2026-12-11",
+          "age_days": 3,
           "max_age_days": 7
         },
         "fed_outlook.sep_asof": {
