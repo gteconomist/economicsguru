@@ -1,17 +1,19 @@
 {
-  "build_time": "2026-12-14T04:19:27.751654Z",
+  "build_time": "2026-12-14T14:13:58.865537Z",
   "checked_date": "2026-12-14",
-  "stale_count": 0,
-  "stale": [],
+  "stale_count": 1,
+  "stale": [
+    "housing_rents.json:rent_us: newest observation 2026-09-30 is 75d old (tolerance 45d)"
+  ],
   "datasets": {
     "commodities.json": {
       "status": "ok",
       "latest": "2026-12-13",
       "age_days": 1,
       "max_age_days": 8,
-      "build_age_days": 0,
+      "build_age_days": null,
       "note": "Daily, but metals only refresh once/day on the native cron (MetalPriceAPI free tier).",
-      "wrote_this_run": true,
+      "wrote_this_run": null,
       "consecutive_misses": 0,
       "watch": {
         "bitcoin": {
@@ -226,14 +228,14 @@
       "watch": {
         "mba_refinance": {
           "status": "ok",
-          "latest": "2026-11-27",
-          "age_days": 17,
+          "latest": "2026-12-04",
+          "age_days": 10,
           "max_age_days": 20
         },
         "mba_purchase": {
           "status": "ok",
-          "latest": "2026-11-27",
-          "age_days": 17,
+          "latest": "2026-12-04",
+          "age_days": 10,
           "max_age_days": 20
         },
         "affordability_index": {
@@ -284,7 +286,7 @@
       "consecutive_misses": 0
     },
     "housing_rents.json": {
-      "status": "ok",
+      "status": "STALE",
       "latest": "2026-11-30",
       "age_days": 14,
       "max_age_days": 45,
@@ -294,9 +296,9 @@
       "consecutive_misses": 0,
       "watch": {
         "rent_us": {
-          "status": "ok",
-          "latest": "2026-11-30",
-          "age_days": 14,
+          "status": "STALE",
+          "latest": "2026-09-30",
+          "age_days": 75,
           "max_age_days": 45
         }
       }
@@ -455,8 +457,8 @@
     },
     "treasuries.json": {
       "status": "ok",
-      "latest": "2026-12-13",
-      "age_days": 1,
+      "latest": "2026-12-14",
+      "age_days": 0,
       "max_age_days": 6,
       "build_age_days": 0,
       "note": "Daily H.15 yields; 6d covers a long holiday weekend.",
@@ -465,14 +467,14 @@
       "watch": {
         "fed_target_upper": {
           "status": "ok",
-          "latest": "2026-12-13",
-          "age_days": 1,
+          "latest": "2026-12-14",
+          "age_days": 0,
           "max_age_days": 6
         },
         "fed_target_lower": {
           "status": "ok",
-          "latest": "2026-12-13",
-          "age_days": 1,
+          "latest": "2026-12-14",
+          "age_days": 0,
           "max_age_days": 6
         },
         "fed_outlook.market_asof": {

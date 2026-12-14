@@ -7703,6 +7703,10 @@
     [
       "2026-11-27",
       155.0
+    ],
+    [
+      "2026-12-04",
+      149.0
     ]
   ],
   "mba_refinance": [
@@ -15409,12 +15413,16 @@
     [
       "2026-11-27",
       468.5
+    ],
+    [
+      "2026-12-04",
+      505.4
     ]
   ],
-  "mba_latest_week": "2026-11-27",
-  "mba_refi_share": 37.7,
-  "mba_arm_share": 11.5,
-  "mba_latest_source": "https://www.mba.org/news-and-research/newsroom/news/2026/12/02/mortgage-applications-decrease-in-latest-mba-weekly-survey",
+  "mba_latest_week": "2026-12-04",
+  "mba_refi_share": 41.8,
+  "mba_arm_share": 11.8,
+  "mba_latest_source": "https://www.mba.org/news-and-research/newsroom/news/2026/12/09/mortgage-applications-decrease-in-latest-mba-weekly-survey",
   "mortgage_30y": [
     [
       "1971-04-02",
@@ -68780,24 +68788,24 @@
       "label": "2026-12-10"
     },
     "purchase_index": {
-      "value": 155.0,
-      "delta": 3.4,
-      "label": "2026-11-27"
+      "value": 149.0,
+      "delta": -6.0,
+      "label": "2026-12-04"
     },
     "refinance_index": {
-      "value": 468.5,
-      "delta": -67.0,
-      "label": "2026-11-27"
+      "value": 505.4,
+      "delta": 36.9,
+      "label": "2026-12-04"
     },
     "refi_share": {
-      "value": 37.7,
+      "value": 41.8,
       "delta": null,
-      "label": "2026-11-27"
+      "label": "2026-12-04"
     },
     "arm_share": {
-      "value": 11.5,
+      "value": 11.8,
       "delta": null,
-      "label": "2026-11-27"
+      "label": "2026-12-04"
     },
     "delinquency_rate": {
       "value": 1.81,
@@ -68820,16 +68828,16 @@
       "label": "2025-12-31"
     }
   },
-  "latest_label": "2026-11-27",
-  "build_time": "2026-12-12T06:26:35Z",
-  "csv_rows_appended_this_run": 0,
+  "latest_label": "2026-12-04",
+  "build_time": "2026-12-14T14:11:43Z",
+  "csv_rows_appended_this_run": 1,
   "tavily_scrape_succeeded": true,
   "eff_rate_succeeded": true,
   "eff_rate_rows": 591,
   "debt_csv_rows": 111,
   "debt_latest_quarter": "2026-09-30",
   "csv_baseline_loaded": true,
-  "mba_history_rows": 1926,
+  "mba_history_rows": 1927,
   "hai_csv_loaded": true,
   "hai_csv_rows": 551,
   "hai_csv_rows_appended_this_run": 0,
