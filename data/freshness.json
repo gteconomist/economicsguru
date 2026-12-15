@@ -1,5 +1,5 @@
 {
-  "build_time": "2026-12-15T14:08:27.332077Z",
+  "build_time": "2026-12-15T19:06:24.026227Z",
   "checked_date": "2026-12-15",
   "stale_count": 0,
   "stale": [],
@@ -60,8 +60,8 @@
     },
     "energy.json": {
       "status": "ok",
-      "latest": "2026-12-08",
-      "age_days": 7,
+      "latest": "2026-12-14",
+      "age_days": 1,
       "max_age_days": 16,
       "build_age_days": 0,
       "note": "EIA WPSR Wednesdays for the week ended Friday; retail fuel prices Mondays.",
@@ -88,8 +88,8 @@
         },
         "gasoline": {
           "status": "ok",
-          "latest": "2026-12-07",
-          "age_days": 8,
+          "latest": "2026-12-14",
+          "age_days": 1,
           "max_age_days": 12
         }
       }
@@ -150,8 +150,8 @@
     },
     "equities.json": {
       "status": "ok",
-      "latest": "2026-12-14",
-      "age_days": 1,
+      "latest": "2026-12-15",
+      "age_days": 0,
       "max_age_days": 6,
       "build_age_days": 0,
       "note": "Daily index closes.",
@@ -163,10 +163,10 @@
       "latest": "2026-09-30",
       "age_days": 76,
       "max_age_days": 130,
-      "build_age_days": 0,
+      "build_age_days": 7,
       "note": "BEA advance estimate ~30d after quarter end; third estimate ~90d. 130 tolerates a delayed advance print.",
-      "wrote_this_run": true,
-      "consecutive_misses": 0,
+      "wrote_this_run": false,
+      "consecutive_misses": 1,
       "watch": {
         "ai_contrib.info_equipment": {
           "status": "ok",
@@ -438,10 +438,10 @@
       "latest": "2026-10-31",
       "age_days": 45,
       "max_age_days": 70,
-      "build_age_days": 0,
+      "build_age_days": 20,
       "note": "BEA Personal Income & Outlays lands ~day 28 of the following month (R~28) -- the longest monthly lag on the site.",
-      "wrote_this_run": true,
-      "consecutive_misses": 0
+      "wrote_this_run": false,
+      "consecutive_misses": 1
     },
     "ppi.json": {
       "status": "ok",
@@ -477,8 +477,8 @@
         },
         "fed_outlook.market_asof": {
           "status": "ok",
-          "latest": "2026-12-11",
-          "age_days": 4,
+          "latest": "2026-12-14",
+          "age_days": 1,
           "max_age_days": 7
         },
         "fed_outlook.sep_asof": {
