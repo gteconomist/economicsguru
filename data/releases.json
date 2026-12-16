@@ -1,6 +1,19 @@
 {
  "releases": [
   {
+   "id": "ip",
+   "name": "Industrial Production",
+   "period": "Nov 2026",
+   "period_key": [
+    2026,
+    11
+   ],
+   "value": "-0.1% MoM",
+   "url": "/industry/manufacturing/",
+   "where": "Growth › Manufacturing",
+   "seen": "2026-12-16"
+  },
+  {
    "id": "retail",
    "name": "Retail Sales",
    "period": "Nov 2026",
@@ -11,6 +24,19 @@
    "value": "+0.0% MoM",
    "url": "/consumer/retail-confidence/",
    "where": "Consumer › Retail & Confidence",
+   "seen": "2026-12-16"
+  },
+  {
+   "id": "nahb",
+   "name": "NAHB Housing Market Index",
+   "period": "Dec 2026",
+   "period_key": [
+    2026,
+    12
+   ],
+   "value": "24",
+   "url": "/housing/new-homes/#cNhNahbHmi",
+   "where": "Housing › New Homes",
    "seen": "2026-12-16"
   },
   {
@@ -233,32 +259,6 @@
    "url": "/housing/permits-starts/",
    "where": "Housing › Permits & Starts",
    "seen": "2026-11-18"
-  },
-  {
-   "id": "ip",
-   "name": "Industrial Production",
-   "period": "Oct 2026",
-   "period_key": [
-    2026,
-    10
-   ],
-   "value": "-0.4% MoM",
-   "url": "/industry/manufacturing/",
-   "where": "Growth › Manufacturing",
-   "seen": "2026-11-17"
-  },
-  {
-   "id": "nahb",
-   "name": "NAHB Housing Market Index",
-   "period": "Nov 2026",
-   "period_key": [
-    2026,
-    11
-   ],
-   "value": "25",
-   "url": "/housing/new-homes/#cNhNahbHmi",
-   "where": "Housing › New Homes",
-   "seen": "2026-11-17"
   },
   {
    "id": "gdp",
