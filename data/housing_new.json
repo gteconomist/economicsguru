@@ -57483,9 +57483,9 @@
   },
   "latest_label": "2026-10",
   "nahb_latest": "2026-12",
-  "build_time": "2026-12-16T19:03:42Z",
+  "build_time": "2026-12-16T21:36:13Z",
   "nahb_csv_present": true,
-  "nahb_csv_changed_this_run": true,
+  "nahb_csv_changed_this_run": false,
   "nahb_scrape_succeeded": true,
   "nahb_rows_scraped_this_run": 504
 }
