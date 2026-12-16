@@ -1,6 +1,19 @@
 {
  "releases": [
   {
+   "id": "retail",
+   "name": "Retail Sales",
+   "period": "Nov 2026",
+   "period_key": [
+    2026,
+    11
+   ],
+   "value": "+0.0% MoM",
+   "url": "/consumer/retail-confidence/",
+   "where": "Consumer › Retail & Confidence",
+   "seen": "2026-12-16"
+  },
+  {
    "id": "ppi",
    "name": "Producer Price Index",
    "period": "Nov 2026",
@@ -232,19 +245,6 @@
    "value": "-0.4% MoM",
    "url": "/industry/manufacturing/",
    "where": "Growth › Manufacturing",
-   "seen": "2026-11-17"
-  },
-  {
-   "id": "retail",
-   "name": "Retail Sales",
-   "period": "Oct 2026",
-   "period_key": [
-    2026,
-    10
-   ],
-   "value": "+0.2% MoM",
-   "url": "/consumer/retail-confidence/",
-   "where": "Consumer › Retail & Confidence",
    "seen": "2026-11-17"
   },
   {
