@@ -15420,9 +15420,9 @@
     ]
   ],
   "mba_latest_week": "2026-12-04",
-  "mba_refi_share": 57.8,
-  "mba_arm_share": 8.9,
-  "mba_latest_source": "https://www.mba.org/news-and-research/newsroom/news/2026/03/11/mortgage-applications-increase-in-latest-mba-weekly-survey",
+  "mba_refi_share": 41.8,
+  "mba_arm_share": 11.8,
+  "mba_latest_source": "https://www.mba.org/news-and-research/newsroom/news/2026/12/09/mortgage-applications-decrease-in-latest-mba-weekly-survey",
   "mortgage_30y": [
     [
       "1971-04-02",
@@ -27051,6 +27051,10 @@
     [
       "2026-12-10",
       7.23
+    ],
+    [
+      "2026-12-17",
+      7.15
     ]
   ],
   "mortgage_15y": [
@@ -34421,6 +34425,10 @@
     [
       "2026-12-10",
       6.51
+    ],
+    [
+      "2026-12-17",
+      6.55
     ]
   ],
   "treasury_10y": [
@@ -46051,6 +46059,10 @@
     [
       "2026-12-10",
       4.98
+    ],
+    [
+      "2026-12-17",
+      4.89
     ]
   ],
   "spread_30y_10y": [
@@ -57681,6 +57693,10 @@
     [
       "2026-12-10",
       2.25
+    ],
+    [
+      "2026-12-17",
+      2.26
     ]
   ],
   "mortgage_30y_m": [
@@ -60358,7 +60374,7 @@
     ],
     [
       "2026-12-01",
-      7.22
+      7.2
     ]
   ],
   "eff_rate_outstanding": [
@@ -68773,19 +68789,19 @@
   ],
   "kpis": {
     "mortgage_30y": {
-      "value": 7.23,
-      "delta": 0.02,
-      "label": "2026-12-10"
+      "value": 7.15,
+      "delta": -0.08,
+      "label": "2026-12-17"
     },
     "mortgage_15y": {
-      "value": 6.51,
-      "delta": 0.01,
-      "label": "2026-12-10"
+      "value": 6.55,
+      "delta": 0.04,
+      "label": "2026-12-17"
     },
     "spread_30y_10y": {
-      "value": 2.25,
-      "delta": 0.06,
-      "label": "2026-12-10"
+      "value": 2.26,
+      "delta": 0.01,
+      "label": "2026-12-17"
     },
     "purchase_index": {
       "value": 149.0,
@@ -68798,14 +68814,14 @@
       "label": "2026-12-04"
     },
     "refi_share": {
-      "value": 57.8,
+      "value": 41.8,
       "delta": null,
-      "label": "2026-03-06"
+      "label": "2026-12-04"
     },
     "arm_share": {
-      "value": 8.9,
+      "value": 11.8,
       "delta": null,
-      "label": "2026-03-06"
+      "label": "2026-12-04"
     },
     "delinquency_rate": {
       "value": 1.81,
@@ -68829,7 +68845,7 @@
     }
   },
   "latest_label": "2026-12-04",
-  "build_time": "2026-12-17T14:03:46Z",
+  "build_time": "2026-12-17T18:17:02Z",
   "csv_rows_appended_this_run": 0,
   "tavily_scrape_succeeded": true,
   "eff_rate_succeeded": true,
