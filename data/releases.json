@@ -1,6 +1,19 @@
 {
  "releases": [
   {
+   "id": "permits",
+   "name": "Building Permits & Starts",
+   "period": "Nov 2026",
+   "period_key": [
+    2026,
+    11
+   ],
+   "value": "1,191K permits",
+   "url": "/housing/permits-starts/",
+   "where": "Housing › Permits & Starts",
+   "seen": "2026-12-17"
+  },
+  {
    "id": "ip",
    "name": "Industrial Production",
    "period": "Nov 2026",
@@ -246,19 +259,6 @@
    "url": "/gdp/leading-indicators/",
    "where": "Growth › Leading Indicators",
    "seen": "2026-11-19"
-  },
-  {
-   "id": "permits",
-   "name": "Building Permits & Starts",
-   "period": "Oct 2026",
-   "period_key": [
-    2026,
-    10
-   ],
-   "value": "1,297K permits",
-   "url": "/housing/permits-starts/",
-   "where": "Housing › Permits & Starts",
-   "seen": "2026-11-18"
   },
   {
    "id": "gdp",
