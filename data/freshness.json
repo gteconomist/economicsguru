@@ -1,19 +1,17 @@
 {
-  "build_time": "2026-12-18T18:04:18.719013Z",
+  "build_time": "2026-12-18T19:06:21.374621Z",
   "checked_date": "2026-12-18",
-  "stale_count": 1,
-  "stale": [
-    "housing_rents.json:rent_us: newest observation 2026-09-30 is 79d old (tolerance 45d)"
-  ],
+  "stale_count": 0,
+  "stale": [],
   "datasets": {
     "commodities.json": {
       "status": "ok",
       "latest": "2026-12-17",
       "age_days": 1,
       "max_age_days": 8,
-      "build_age_days": 0,
+      "build_age_days": null,
       "note": "Daily, but metals only refresh once/day on the native cron (MetalPriceAPI free tier).",
-      "wrote_this_run": true,
+      "wrote_this_run": null,
       "consecutive_misses": 0,
       "watch": {
         "bitcoin": {
@@ -286,7 +284,7 @@
       "consecutive_misses": 0
     },
     "housing_rents.json": {
-      "status": "STALE",
+      "status": "ok",
       "latest": "2026-11-30",
       "age_days": 18,
       "max_age_days": 45,
@@ -296,9 +294,9 @@
       "consecutive_misses": 0,
       "watch": {
         "rent_us": {
-          "status": "STALE",
-          "latest": "2026-09-30",
-          "age_days": 79,
+          "status": "ok",
+          "latest": "2026-11-30",
+          "age_days": 18,
           "max_age_days": 45
         }
       }
