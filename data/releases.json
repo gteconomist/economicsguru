@@ -1,6 +1,19 @@
 {
  "releases": [
   {
+   "id": "umich",
+   "name": "UMich Consumer Sentiment",
+   "period": "Dec 2026",
+   "period_key": [
+    2026,
+    12
+   ],
+   "value": "56.4",
+   "url": "/consumer/retail-confidence/#cCsUmich",
+   "where": "Consumer › Retail & Confidence",
+   "seen": "2026-12-18"
+  },
+  {
    "id": "permits",
    "name": "Building Permits & Starts",
    "period": "Nov 2026",
@@ -233,19 +246,6 @@
    "url": "/consumer/retail-confidence/#cCsConfBoard",
    "where": "Consumer › Retail & Confidence",
    "seen": "2026-11-24"
-  },
-  {
-   "id": "umich",
-   "name": "UMich Consumer Sentiment",
-   "period": "Nov 2026",
-   "period_key": [
-    2026,
-    11
-   ],
-   "value": "51.5",
-   "url": "/consumer/retail-confidence/#cCsUmich",
-   "where": "Consumer › Retail & Confidence",
-   "seen": "2026-11-20"
   },
   {
    "id": "lei",

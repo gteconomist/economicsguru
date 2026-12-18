@@ -1,5 +1,5 @@
 {
-  "build_time": "2026-12-18T14:06:03.289850Z",
+  "build_time": "2026-12-18T18:04:18.719013Z",
   "checked_date": "2026-12-18",
   "stale_count": 1,
   "stale": [
@@ -11,9 +11,9 @@
       "latest": "2026-12-17",
       "age_days": 1,
       "max_age_days": 8,
-      "build_age_days": null,
+      "build_age_days": 0,
       "note": "Daily, but metals only refresh once/day on the native cron (MetalPriceAPI free tier).",
-      "wrote_this_run": null,
+      "wrote_this_run": true,
       "consecutive_misses": 0,
       "watch": {
         "bitcoin": {
@@ -24,8 +24,8 @@
         },
         "gold": {
           "status": "ok",
-          "latest": "2026-12-16",
-          "age_days": 2,
+          "latest": "2026-12-17",
+          "age_days": 1,
           "max_age_days": 8
         }
       }
@@ -152,8 +152,8 @@
     },
     "equities.json": {
       "status": "ok",
-      "latest": "2026-12-17",
-      "age_days": 1,
+      "latest": "2026-12-18",
+      "age_days": 0,
       "max_age_days": 6,
       "build_age_days": 0,
       "note": "Daily index closes.",
@@ -479,8 +479,8 @@
         },
         "fed_outlook.market_asof": {
           "status": "ok",
-          "latest": "2026-12-16",
-          "age_days": 2,
+          "latest": "2026-12-17",
+          "age_days": 1,
           "max_age_days": 7
         },
         "fed_outlook.sep_asof": {
