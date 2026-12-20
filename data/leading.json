@@ -30177,7 +30177,7 @@
       ],
       [
         "2024-02-01",
-        0.77
+        0.76
       ],
       [
         "2024-03-01",
@@ -52701,5 +52701,5 @@
     "spread"
   ],
   "source_note": "The Conference Board Composite Indexes of Leading, Coincident & Lagging Indicators (2016=100, SA) + Leading Credit Index. Components: standardized 6-month change (contribution proxy); 9 from FRED/in-house, LCI from The Conference Board.",
-  "build_time": "2026-12-19T17:30:52Z"
+  "build_time": "2026-12-20T17:50:03Z"
 }
