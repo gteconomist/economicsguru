@@ -1,10 +1,10 @@
 {
-  "build_time": "2026-12-21T14:06:22.458327Z",
+  "build_time": "2026-12-21T19:06:00.972978Z",
   "checked_date": "2026-12-21",
   "stale_count": 3,
   "stale": [
-    "energy.json: fetch step has failed to write 3 runs in a row (file on disk dates from 2026-12-18) -- check that step's log",
-    "energy_power.json: fetch step has failed to write 3 runs in a row (file on disk dates from 2026-12-17) -- check that step's log",
+    "energy.json: fetch step has failed to write 4 runs in a row (file on disk dates from 2026-12-18) -- check that step's log",
+    "energy_power.json: fetch step has failed to write 4 runs in a row (file on disk dates from 2026-12-17) -- check that step's log",
     "housing_rents.json:rent_us: newest observation 2026-09-30 is 82d old (tolerance 45d)"
   ],
   "datasets": {
@@ -70,7 +70,7 @@
       "build_age_days": 3,
       "note": "EIA WPSR Wednesdays for the week ended Friday; retail fuel prices Mondays.",
       "wrote_this_run": false,
-      "consecutive_misses": 3,
+      "consecutive_misses": 4,
       "watch": {
         "rigs_oil": {
           "status": "ok",
@@ -106,7 +106,7 @@
       "build_age_days": 4,
       "note": "EIA weekly gas storage Thursdays; monthly electricity ~2 months behind; Census C30 ~day 1.",
       "wrote_this_run": false,
-      "consecutive_misses": 3,
+      "consecutive_misses": 4,
       "watch": {
         "generation_12mma": {
           "status": "ok",
@@ -154,8 +154,8 @@
     },
     "equities.json": {
       "status": "ok",
-      "latest": "2026-12-18",
-      "age_days": 3,
+      "latest": "2026-12-21",
+      "age_days": 0,
       "max_age_days": 6,
       "build_age_days": 0,
       "note": "Daily index closes.",
@@ -481,8 +481,8 @@
         },
         "fed_outlook.market_asof": {
           "status": "ok",
-          "latest": "2026-12-17",
-          "age_days": 4,
+          "latest": "2026-12-18",
+          "age_days": 3,
           "max_age_days": 7
         },
         "fed_outlook.sep_asof": {
