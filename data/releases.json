@@ -1,6 +1,19 @@
 {
  "releases": [
   {
+   "id": "cb",
+   "name": "Conference Board Confidence",
+   "period": "Dec 2026",
+   "period_key": [
+    2026,
+    12
+   ],
+   "value": "92.2",
+   "url": "/consumer/retail-confidence/#cCsConfBoard",
+   "where": "Consumer › Retail & Confidence",
+   "seen": "2026-12-22"
+  },
+  {
    "id": "lei",
    "name": "Leading Economic Index",
    "period": "Nov 2026",
@@ -246,19 +259,6 @@
    "url": "/housing/new-homes/",
    "where": "Housing › New Homes",
    "seen": "2026-11-25"
-  },
-  {
-   "id": "cb",
-   "name": "Conference Board Confidence",
-   "period": "Nov 2026",
-   "period_key": [
-    2026,
-    11
-   ],
-   "value": "103.3",
-   "url": "/consumer/retail-confidence/#cCsConfBoard",
-   "where": "Consumer › Retail & Confidence",
-   "seen": "2026-11-24"
   },
   {
    "id": "gdp",
