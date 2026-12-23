@@ -1,12 +1,11 @@
 {
-  "build_time": "2026-12-23T14:06:30.537350Z",
+  "build_time": "2026-12-23T19:06:06.273904Z",
   "checked_date": "2026-12-23",
-  "stale_count": 4,
+  "stale_count": 3,
   "stale": [
-    "energy.json: fetch step has failed to write 9 runs in a row (file on disk dates from 2026-12-18) -- check that step's log",
-    "energy_power.json: fetch step has failed to write 9 runs in a row (file on disk dates from 2026-12-17) -- check that step's log",
-    "gdp.json: fetch step has failed to write 3 runs in a row (file on disk dates from 2026-12-08) -- check that step's log",
-    "housing_rents.json:rent_us: newest observation 2026-09-30 is 84d old (tolerance 45d)"
+    "energy.json: fetch step has failed to write 10 runs in a row (file on disk dates from 2026-12-18) -- check that step's log",
+    "energy_power.json: fetch step has failed to write 10 runs in a row (file on disk dates from 2026-12-17) -- check that step's log",
+    "gdp.json: fetch step has failed to write 4 runs in a row (file on disk dates from 2026-12-08) -- check that step's log"
   ],
   "datasets": {
     "commodities.json": {
@@ -71,7 +70,7 @@
       "build_age_days": 5,
       "note": "EIA WPSR Wednesdays for the week ended Friday; retail fuel prices Mondays.",
       "wrote_this_run": false,
-      "consecutive_misses": 9,
+      "consecutive_misses": 10,
       "watch": {
         "rigs_oil": {
           "status": "ok",
@@ -107,7 +106,7 @@
       "build_age_days": 6,
       "note": "EIA weekly gas storage Thursdays; monthly electricity ~2 months behind; Census C30 ~day 1.",
       "wrote_this_run": false,
-      "consecutive_misses": 9,
+      "consecutive_misses": 10,
       "watch": {
         "generation_12mma": {
           "status": "ok",
@@ -155,8 +154,8 @@
     },
     "equities.json": {
       "status": "ok",
-      "latest": "2026-12-22",
-      "age_days": 1,
+      "latest": "2026-12-23",
+      "age_days": 0,
       "max_age_days": 6,
       "build_age_days": 0,
       "note": "Daily index closes.",
@@ -171,7 +170,7 @@
       "build_age_days": 15,
       "note": "BEA advance estimate ~30d after quarter end; third estimate ~90d. 130 tolerates a delayed advance print.",
       "wrote_this_run": false,
-      "consecutive_misses": 3,
+      "consecutive_misses": 4,
       "watch": {
         "ai_contrib.info_equipment": {
           "status": "ok",
@@ -289,7 +288,7 @@
       "consecutive_misses": 0
     },
     "housing_rents.json": {
-      "status": "STALE",
+      "status": "ok",
       "latest": "2026-11-30",
       "age_days": 23,
       "max_age_days": 45,
@@ -299,9 +298,9 @@
       "consecutive_misses": 0,
       "watch": {
         "rent_us": {
-          "status": "STALE",
-          "latest": "2026-09-30",
-          "age_days": 84,
+          "status": "ok",
+          "latest": "2026-11-30",
+          "age_days": 23,
           "max_age_days": 45
         }
       }
@@ -482,8 +481,8 @@
         },
         "fed_outlook.market_asof": {
           "status": "ok",
-          "latest": "2026-12-21",
-          "age_days": 2,
+          "latest": "2026-12-22",
+          "age_days": 1,
           "max_age_days": 7
         },
         "fed_outlook.sep_asof": {
