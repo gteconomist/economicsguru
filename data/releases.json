@@ -1,6 +1,32 @@
 {
  "releases": [
   {
+   "id": "pce",
+   "name": "PCE Price Index",
+   "period": "Nov 2026",
+   "period_key": [
+    2026,
+    11
+   ],
+   "value": "core 3.4% YoY",
+   "url": "/inflation/pce/",
+   "where": "Inflation › PCE",
+   "seen": "2026-12-23"
+  },
+  {
+   "id": "income",
+   "name": "Personal Income & Spending",
+   "period": "Nov 2026",
+   "period_key": [
+    2026,
+    11
+   ],
+   "value": "income +0.3% MoM",
+   "url": "/consumer/income-spending-debt/",
+   "where": "Consumer › Income & Spending",
+   "seen": "2026-12-23"
+  },
+  {
    "id": "cb",
    "name": "Conference Board Confidence",
    "period": "Dec 2026",
@@ -220,32 +246,6 @@
    "url": "/industry/surveys/",
    "where": "Growth › Business Surveys",
    "seen": "2026-12-01"
-  },
-  {
-   "id": "pce",
-   "name": "PCE Price Index",
-   "period": "Oct 2026",
-   "period_key": [
-    2026,
-    10
-   ],
-   "value": "core 3.3% YoY",
-   "url": "/inflation/pce/",
-   "where": "Inflation › PCE",
-   "seen": "2026-11-25"
-  },
-  {
-   "id": "income",
-   "name": "Personal Income & Spending",
-   "period": "Oct 2026",
-   "period_key": [
-    2026,
-    10
-   ],
-   "value": "income +0.7% MoM",
-   "url": "/consumer/income-spending-debt/",
-   "where": "Consumer › Income & Spending",
-   "seen": "2026-11-25"
   },
   {
    "id": "newhomes",
