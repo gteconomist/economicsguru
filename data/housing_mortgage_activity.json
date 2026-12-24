@@ -15428,9 +15428,9 @@
     ]
   ],
   "mba_latest_week": "2026-12-11",
-  "mba_refi_share": 42.8,
-  "mba_arm_share": 10.9,
-  "mba_latest_source": "https://www.mba.org/news-and-research/newsroom/news/2026/12/16/mortgage-applications-decrease-in-latest-mba-weekly-survey",
+  "mba_refi_share": 41.8,
+  "mba_arm_share": 11.8,
+  "mba_latest_source": "https://www.mba.org/news-and-research/newsroom/news/2026/12/09/mortgage-applications-decrease-in-latest-mba-weekly-survey",
   "mortgage_30y": [
     [
       "1971-04-02",
@@ -68822,14 +68822,14 @@
       "label": "2026-12-11"
     },
     "refi_share": {
-      "value": 42.8,
+      "value": 41.8,
       "delta": null,
-      "label": "2026-12-11"
+      "label": "2026-12-04"
     },
     "arm_share": {
-      "value": 10.9,
+      "value": 11.8,
       "delta": null,
-      "label": "2026-12-11"
+      "label": "2026-12-04"
     },
     "delinquency_rate": {
       "value": 1.81,
@@ -68853,7 +68853,7 @@
     }
   },
   "latest_label": "2026-12-11",
-  "build_time": "2026-12-23T19:03:51Z",
+  "build_time": "2026-12-24T14:04:17Z",
   "csv_rows_appended_this_run": 0,
   "tavily_scrape_succeeded": true,
   "eff_rate_succeeded": true,
