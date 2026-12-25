@@ -205,7 +205,13 @@ def main():
         print("  using committed quarterly CSV as-is", file=sys.stderr)
 
     rebuilt = seed + build_tail(seed[-1], quarterly)
-    if rebuilt != monthly:
+    if len(rebuilt) < len(monthly):
+        # The quarterly file is behind the monthly CSV (e.g. it was not
+        # committed after an earlier run) and BEA did not answer this run.
+        # Never shorten the published series.
+        print(f"  quarterly record is behind the monthly CSV; leaving it untouched "
+              f"(latest {monthly[-1][0]} = {monthly[-1][1]})", file=sys.stderr)
+    elif rebuilt != monthly:
         lines = ["date,effective_rate"] + [f"{d},{v:.4f}" for d, v in rebuilt]
         MONTHLY_CSV.write_text("\n".join(lines) + "\n")
         print(f"  monthly CSV rewritten: {len(rebuilt)} rows, latest {rebuilt[-1][0]} = {rebuilt[-1][1]}",
