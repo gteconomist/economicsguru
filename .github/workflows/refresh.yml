@@ -138,6 +138,16 @@ jobs:
         continue-on-error: true
         run: python scripts/fetch_housing_permits.py
 
+      # Effective rate on outstanding mortgage debt (Golden Handcuff chart).
+      # BEA publishes it quarterly in its public "Additional Tables" (iTable
+      # 6082, no key); this extends data/historical/mortgage_eff_rate.csv past
+      # the March-2026 monthly seed with quarter-end values + straight-line
+      # monthly fill. Must run BEFORE the Mortgage Activity step, which reads
+      # that CSV.
+      - name: Refresh effective mortgage rate (BEA quarterly table)
+        continue-on-error: true
+        run: python scripts/fetch_mortgage_eff_rate.py
+
       # Mortgage Activity combines FRED rates/stress (MORTGAGE30US,
       # MORTGAGE15US, DGS10, DRSFRMACBS, MSPUS, FIXHAI, MEHOINUSA646N),
       # NY Fed HHDC for mortgage debt outstanding, NIPA-sourced effective
@@ -436,6 +446,7 @@ jobs:
               data/historical/nar_affordability.csv \
               data/historical/ny_fed_hhdc_mortgage.csv \
               data/historical/mortgage_eff_rate.csv \
+              data/historical/mortgage_eff_rate_quarterly.csv \
               data/historical/quarterly_hh_income.csv \
               data/historical/challenger_layoffs.csv \
               data/historical/nyfed_recent_grads.csv \
