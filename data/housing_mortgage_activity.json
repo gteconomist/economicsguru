@@ -62765,6 +62765,30 @@
     [
       "2026-03-01",
       4.31
+    ],
+    [
+      "2026-04-01",
+      4.32
+    ],
+    [
+      "2026-05-01",
+      4.32
+    ],
+    [
+      "2026-06-01",
+      4.33
+    ],
+    [
+      "2026-07-01",
+      4.34
+    ],
+    [
+      "2026-08-01",
+      4.35
+    ],
+    [
+      "2026-09-01",
+      4.36
     ]
   ],
   "delinquency_rate": [
@@ -68853,9 +68877,9 @@
       "label": "2026-07-01"
     },
     "eff_rate": {
-      "value": 4.31,
-      "delta": 0.04,
-      "label": "2026-03-01"
+      "value": 4.36,
+      "delta": 0.01,
+      "label": "2026-09-01"
     },
     "affordability": {
       "value": 105.4,
@@ -68869,11 +68893,11 @@
     }
   },
   "latest_label": "2026-12-11",
-  "build_time": "2026-12-24T19:03:42Z",
+  "build_time": "2026-12-25T20:18:14Z",
   "csv_rows_appended_this_run": 0,
   "tavily_scrape_succeeded": true,
   "eff_rate_succeeded": true,
-  "eff_rate_rows": 591,
+  "eff_rate_rows": 597,
   "debt_csv_rows": 111,
   "debt_latest_quarter": "2026-09-30",
   "csv_baseline_loaded": true,
