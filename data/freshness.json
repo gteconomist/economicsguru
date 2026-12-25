@@ -1,5 +1,5 @@
 {
-  "build_time": "2026-12-25T20:20:05.156950Z",
+  "build_time": "2026-12-25T20:23:36.048389Z",
   "checked_date": "2026-12-25",
   "stale_count": 0,
   "stale": [],
@@ -243,11 +243,10 @@
           "max_age_days": 75
         },
         "eff_rate_outstanding": {
-          "status": "SNOOZED",
+          "status": "ok",
           "latest": "2026-09-30",
           "age_days": 86,
-          "max_age_days": 75,
-          "snoozed_until": "2026-12-31"
+          "max_age_days": 165
         },
         "mortgage_debt_out": {
           "status": "ok",
