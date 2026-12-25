@@ -1,5 +1,5 @@
 {
-  "build_time": "2026-12-25T20:23:36.048389Z",
+  "build_time": "2026-12-25T20:45:50.284960Z",
   "checked_date": "2026-12-25",
   "stale_count": 0,
   "stale": [],
@@ -437,10 +437,10 @@
       "latest": "2026-11-30",
       "age_days": 25,
       "max_age_days": 70,
-      "build_age_days": 0,
+      "build_age_days": 2,
       "note": "BEA Personal Income & Outlays lands ~day 28 of the following month (R~28) -- the longest monthly lag on the site.",
-      "wrote_this_run": true,
-      "consecutive_misses": 0
+      "wrote_this_run": false,
+      "consecutive_misses": 1
     },
     "ppi.json": {
       "status": "ok",
