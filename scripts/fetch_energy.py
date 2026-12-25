@@ -113,6 +113,16 @@ BH_HEADERS = {
     "Cache-Control": "no-cache",
 }
 
+# api.eia.gov sits behind Akamai, which began answering 403 "Access Denied"
+# (2026-12-17) to requests that carry a browser-shaped User-Agent but none of
+# the Accept headers a browser sends. fetch_industry_manufacturing.py, which
+# sends this exact set, kept working from the same runner in the same run.
+EIA_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (compatible; economicsguru.com data refresh; +https://economicsguru.com/about/)",
+    "Accept": "application/json,*/*",
+    "Accept-Language": "en-US,en;q=0.9",
+}
+
 # NBER-dated recessions (gray shading on the SPR history chart).
 RECESSIONS = [
     ["1980-01", "1980-07"],
@@ -189,7 +199,7 @@ def fetch_eia(route, series_id, frequency, start=None):
         if start:
             params.append(("start", start))
         url = f"{EIA_BASE}{route}/data/?{parse.urlencode(params)}"
-        payload = json.loads(_http_get(url))
+        payload = json.loads(_http_get(url, headers=EIA_HEADERS))
         if "error" in payload and not payload.get("response"):
             raise RuntimeError(f"EIA error for {series_id}: {payload.get('error')}")
         resp = payload.get("response") or {}

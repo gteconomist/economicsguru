@@ -58,7 +58,15 @@ OUT_PATH  = REPO_ROOT / "data" / "energy_power.json"
 EIA_BASE  = "https://api.eia.gov/v2/"
 FRED_BASE = "https://api.stlouisfed.org/fred/series/observations"
 CENSUS_XLSX = "https://www.census.gov/construction/c30/xlsx/privsatime.xlsx"
-UA = "Mozilla/5.0 (economicsguru.com data refresh)"
+UA = "Mozilla/5.0 (compatible; economicsguru.com data refresh; +https://economicsguru.com/about/)"
+# api.eia.gov (Akamai) began answering 403 "Access Denied" on 2026-12-17 to
+# requests sent with a User-Agent but no Accept headers. This is the header
+# set fetch_industry_manufacturing.py sends, which kept working.
+HEADERS = {
+    "User-Agent": UA,
+    "Accept": "application/json,*/*",
+    "Accept-Language": "en-US,en;q=0.9",
+}
 
 CHATGPT_LAUNCH = "2022-11-30"
 FUELS = [("gas", "NG"), ("coal", "COW"), ("nuclear", "NUC"), ("wind", "WND"),
@@ -71,7 +79,7 @@ def _http_get(url, retries=3, timeout=90):
     last_err = None
     for attempt in range(retries):
         try:
-            req = request.Request(url, headers={"User-Agent": UA})
+            req = request.Request(url, headers=HEADERS)
             with request.urlopen(req, timeout=timeout) as r:
                 return r.read()
         except (error.HTTPError, error.URLError, TimeoutError) as e:
