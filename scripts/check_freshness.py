@@ -134,7 +134,11 @@ TOLERANCES = {
                               watch={"mba_refinance":        20,   # MBA, weekly, Wednesdays
                                      "mba_purchase":         20,
                                      "affordability_index":  75,   # NAR HAI, monthly, ~day 25
-                                     "eff_rate_outstanding": 75,   # monthly, in-house seed
+                                     # BEA quarterly table (fetch_mortgage_eff_rate.py): the newest
+                                     # point is a quarter's last month, and BEA posts that quarter
+                                     # ~1-2 months later (Q3 by late Oct/Nov). Worst healthy case is
+                                     # the day before the next quarter lands: 91 + ~60. 165 = + slack.
+                                     "eff_rate_outstanding": 165,
                                      # Quarterly tolerances = 91 (one quarter) + release lag + ~8d slack.
                                      "mortgage_debt_out":   145,   # NY Fed HHDC, quarterly, released ~6wk after quarter end (2026Q2 = Aug 11)
                                      "delinquency_rate":    150}), # Fed DRSFRMACBS, quarterly, released ~7wk after quarter end (2026Q1 = May 19)
@@ -365,12 +369,9 @@ SNOOZE_UNTIL = {
     # and re-anchors the level instead of chaining percent changes forever.
     # Snooze deliberately removed: the alarm is live again.
     # NAR affordability: FIXED 2026-08-12 -- now pulled from FRED FIXHAI.
-    # Effective rate on outstanding mortgage debt: hand-fed, no free monthly
-    # source exists (FHFA NMDB is quarterly and lags a further ~3 months).
-    # The 2026-09-15 snooze expired and turned every run red from the
-    # 2026-09-16 09:13 refresh onward (build + deploy were fine). Extended to
-    # year end; the real fix is a new seed value or a quarterly NMDB pull.
-    "housing_mortgage_activity.json:eff_rate_outstanding":  "2026-12-31",
+    # Effective rate on outstanding mortgage debt: FIXED 2026-12-25 -- now
+    # pulled quarterly from BEA's public table by fetch_mortgage_eff_rate.py
+    # (quarter-end values, straight-line monthly fill). Snooze removed.
     # Baker Hughes weekly oil rigs: rigcount.bakerhughes.com's CDN does not
     # answer GitHub-runner connections (2026-09-16), so the series is frozen
     # at EIA's Feb-2026 monthly value until a different route is wired up.
