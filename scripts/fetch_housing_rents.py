@@ -99,10 +99,36 @@ def http_get(url, timeout=60, retries=3, accept="*/*"):
 
 
 # ---------- Apartment List ----------
+def _al_page_via_reader():
+    """Same page through the Jina reader in raw-HTML mode. The CSV links live in
+    a <select>'s <option value=...>, which the reader's default markdown drops,
+    hence X-Return-Format: html."""
+    req = request.Request("https://r.jina.ai/" + AL_PAGE_URL,
+                          headers={"User-Agent": UA, "X-Return-Format": "html"})
+    with request.urlopen(req, timeout=90) as r:
+        return r.read().decode("utf-8", "replace")
+
+
 def find_al_csv_url():
-    """Locate the current Historic Rent Estimates CSV URL on the research page."""
-    html = http_get(AL_PAGE_URL, accept="text/html").decode("utf-8", "replace")
-    m = AL_CSV_RE.search(html)
+    """Locate the current Historic Rent Estimates CSV URL on the research page.
+
+    apartmentlist.com serves GitHub runners a page without the download menu
+    (the scrape found no link from 2026-10 on, while a browser sees it fine),
+    so when the direct fetch has no link, retry through the Jina reader."""
+    m = None
+    try:
+        html = http_get(AL_PAGE_URL, accept="text/html").decode("utf-8", "replace")
+        m = AL_CSV_RE.search(html)
+        if not m:
+            print(f"  Apartment List direct page has no CSV link ({len(html):,} bytes); "
+                  "trying Jina reader...", file=sys.stderr)
+    except RuntimeError as e:
+        print(f"  Apartment List direct fetch failed ({e}); trying Jina reader...", file=sys.stderr)
+    if not m:
+        try:
+            m = AL_CSV_RE.search(_al_page_via_reader())
+        except (error.HTTPError, error.URLError, TimeoutError) as e:
+            raise RuntimeError(f"Apartment List: no CSV link on the direct page and the reader failed ({e})")
     if not m:
         raise RuntimeError("Apartment List page fetched but no Rent_Estimates CSV link found "
                            "(page layout changed?)")
