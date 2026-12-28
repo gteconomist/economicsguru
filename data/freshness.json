@@ -1,10 +1,8 @@
 {
-  "build_time": "2026-12-28T19:05:51.111417Z",
+  "build_time": "2026-12-28T19:17:27.841012Z",
   "checked_date": "2026-12-28",
-  "stale_count": 1,
-  "stale": [
-    "gdp.json: fetch step has failed to write 3 runs in a row (file on disk dates from 2026-12-23) -- check that step's log"
-  ],
+  "stale_count": 0,
+  "stale": [],
   "datasets": {
     "commodities.json": {
       "status": "ok",
@@ -161,14 +159,14 @@
       "consecutive_misses": 0
     },
     "gdp.json": {
-      "status": "STALE",
+      "status": "ok",
       "latest": "2026-09-30",
       "age_days": 89,
       "max_age_days": 130,
-      "build_age_days": 5,
+      "build_age_days": 0,
       "note": "BEA advance estimate ~30d after quarter end; third estimate ~90d. 130 tolerates a delayed advance print.",
-      "wrote_this_run": false,
-      "consecutive_misses": 3,
+      "wrote_this_run": true,
+      "consecutive_misses": 0,
       "watch": {
         "ai_contrib.info_equipment": {
           "status": "ok",
