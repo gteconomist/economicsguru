@@ -35,6 +35,7 @@ import os
 import json
 import sys
 import math
+import time
 import datetime as dt
 from pathlib import Path
 from urllib import request, parse, error
@@ -44,6 +45,36 @@ OUT_PATH  = REPO_ROOT / "data" / "gdp.json"
 
 # History window — quarters. ~25 yr at quarterly = 100 q.
 START_YEAR = dt.date.today().year - 25
+
+
+# ------------------------------------------------------------- HTTP helper
+
+def _open_json(req, label, attempts=4):
+    """GET/POST and parse JSON, retrying transient failures.
+
+    Added 2026-12-28: three runs in a row died on a bare "HTTP Error 503"
+    with no hint of which source (BEA, FRED or BLS) returned it, and a single
+    503 was enough to drop the whole GDP refresh. Now a 5xx/429 or a network
+    error is retried with a pause (3s, 8s, 15s), and the final error names
+    the source so the log says where to look.
+    """
+    waits = [3, 8, 15]
+    last = None
+    for i in range(attempts):
+        try:
+            with request.urlopen(req, timeout=60) as r:
+                return json.loads(r.read())
+        except error.HTTPError as e:
+            last = e
+            if e.code not in (429, 500, 502, 503, 504):
+                break
+        except (error.URLError, TimeoutError, ValueError) as e:
+            last = e
+        if i < attempts - 1:
+            print(f"  {label}: {last} -- retry {i + 1}/{attempts - 1}",
+                  file=sys.stderr)
+            time.sleep(waits[min(i, len(waits) - 1)])
+    raise RuntimeError(f"{label}: {last}")
 
 
 # ---------------------------------------------------------------- BEA helpers
@@ -62,8 +93,7 @@ def _bea_get(table, freq="Q"):
         "Frequency": freq, "Year": years, "ResultFormat": "JSON",
     }
     url = "https://apps.bea.gov/api/data/?" + parse.urlencode(params)
-    with request.urlopen(url, timeout=60) as r:
-        payload = json.loads(r.read())
+    payload = _open_json(url, f"BEA {table}")
     res = payload.get("BEAAPI", {}).get("Results", {})
     if "Error" in res:
         raise RuntimeError(f"BEA API error on {table}: {res['Error']}")
@@ -112,8 +142,7 @@ def _fred_obs(series_id):
         "file_type": "json", "observation_start": f"{START_YEAR}-01-01",
     }
     url = "https://api.stlouisfed.org/fred/series/observations?" + parse.urlencode(params)
-    with request.urlopen(url, timeout=60) as r:
-        payload = json.loads(r.read())
+    payload = _open_json(url, f"FRED {series_id}")
     out = []
     for o in payload.get("observations", []):
         if o.get("value") in (".", "", None):
@@ -146,8 +175,7 @@ def _bls_get(series_ids):
         data=json.dumps(body).encode(),
         headers={"Content-Type": "application/json"},
     )
-    with request.urlopen(req, timeout=60) as r:
-        payload = json.loads(r.read())
+    payload = _open_json(req, "BLS " + ",".join(series_ids))
     if payload.get("status") != "REQUEST_SUCCEEDED":
         raise RuntimeError(f"BLS error: {payload.get('message')}")
 
