@@ -452,7 +452,8 @@ jobs:
               data/historical/nyfed_recent_grads.csv \
               data/historical/atlfed_mpt_path.csv \
               data/historical/baker_hughes_oil_rigs.csv \
-              data/historical/fitch_auto_abs_delinquency.csv; do
+              data/historical/fitch_auto_abs_delinquency.csv \
+              data/historical/apartment_list_rent.csv; do
             if [[ -f "$f" && -n "$(git status --porcelain "$f")" ]]; then
               changed="$changed $f"
             fi

@@ -66,9 +66,27 @@ def fetch_t20804():
         "ResultFormat": "JSON",
     }
     url = "https://apps.bea.gov/api/data/?" + parse.urlencode(params)
-    req = request.Request(url)
-    with request.urlopen(req, timeout=60) as r:
-        payload = json.loads(r.read())
+    # BEA's API has been answering the first request of a run with HTTP 503
+    # (seen on GDP 2026-12-27/28, on this script 2026-12-29); a second try
+    # goes through. Retry 5xx/429 and network errors before giving up.
+    import time
+    payload, last = None, None
+    for attempt in range(4):
+        try:
+            with request.urlopen(request.Request(url), timeout=60) as r:
+                payload = json.loads(r.read())
+            break
+        except error.HTTPError as e:
+            last = e
+            if e.code not in (429, 500, 502, 503, 504):
+                break
+        except (error.URLError, TimeoutError, ValueError) as e:
+            last = e
+        if attempt < 3:
+            print(f"  BEA T20804: {last} -- retry {attempt + 1}/3", file=sys.stderr)
+            time.sleep((3, 8, 15)[attempt])
+    if payload is None:
+        raise RuntimeError(f"BEA T20804: {last}")
     results = payload.get("BEAAPI", {}).get("Results", {})
     if "Error" in results:
         raise RuntimeError(f"BEA API error: {results['Error']}")
