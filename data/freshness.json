@@ -1,5 +1,5 @@
 {
-  "build_time": "2026-12-30T14:11:51.495980Z",
+  "build_time": "2026-12-30T19:13:52.447742Z",
   "checked_date": "2026-12-30",
   "stale_count": 0,
   "stale": [],
@@ -60,8 +60,8 @@
     },
     "energy.json": {
       "status": "ok",
-      "latest": "2026-12-28",
-      "age_days": 2,
+      "latest": "2026-12-29",
+      "age_days": 1,
       "max_age_days": 16,
       "build_age_days": 0,
       "note": "EIA WPSR Wednesdays for the week ended Friday; retail fuel prices Mondays.",
@@ -70,14 +70,14 @@
       "watch": {
         "rigs_oil": {
           "status": "ok",
-          "latest": "2026-12-18",
-          "age_days": 12,
+          "latest": "2026-12-25",
+          "age_days": 5,
           "max_age_days": 16
         },
         "brent": {
           "status": "ok",
-          "latest": "2026-12-22",
-          "age_days": 8,
+          "latest": "2026-12-29",
+          "age_days": 1,
           "max_age_days": 12
         },
         "spr_monthly": {
@@ -96,8 +96,8 @@
     },
     "energy_power.json": {
       "status": "ok",
-      "latest": "2026-12-22",
-      "age_days": 8,
+      "latest": "2026-12-29",
+      "age_days": 1,
       "max_age_days": 16,
       "build_age_days": 0,
       "note": "EIA weekly gas storage Thursdays; monthly electricity ~2 months behind; Census C30 ~day 1.",
@@ -118,8 +118,8 @@
         },
         "henry_hub": {
           "status": "ok",
-          "latest": "2026-12-22",
-          "age_days": 8,
+          "latest": "2026-12-29",
+          "age_days": 1,
           "max_age_days": 12
         },
         "sales_12mma.com": {
@@ -150,8 +150,8 @@
     },
     "equities.json": {
       "status": "ok",
-      "latest": "2026-12-29",
-      "age_days": 1,
+      "latest": "2026-12-30",
+      "age_days": 0,
       "max_age_days": 6,
       "build_age_days": 0,
       "note": "Daily index closes.",
