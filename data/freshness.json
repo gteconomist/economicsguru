@@ -1,5 +1,5 @@
 {
-  "build_time": "2026-12-31T14:05:55.620200Z",
+  "build_time": "2026-12-31T19:07:42.429224Z",
   "checked_date": "2026-12-31",
   "stale_count": 0,
   "stale": [],
@@ -130,8 +130,8 @@
         },
         "gas_production_bcfd": {
           "status": "ok",
-          "latest": "2026-09-30",
-          "age_days": 92,
+          "latest": "2026-10-31",
+          "age_days": 61,
           "max_age_days": 100
         },
         "hyperscaler.quarterly_total": {
@@ -150,8 +150,8 @@
     },
     "equities.json": {
       "status": "ok",
-      "latest": "2026-12-30",
-      "age_days": 1,
+      "latest": "2026-12-31",
+      "age_days": 0,
       "max_age_days": 6,
       "build_age_days": 0,
       "note": "Daily index closes.",

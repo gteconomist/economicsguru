@@ -34199,7 +34199,7 @@
     ],
     [
       "2026-12",
-      7.2
+      7.21
     ]
   ],
   "kpis": {
@@ -34229,15 +34229,15 @@
       "label": "2026-10"
     },
     "mortgage_30y": {
-      "value": 7.2,
-      "delta": 0.0,
+      "value": 7.21,
+      "delta": 0.01,
       "label": "2026-12"
     }
   },
   "latest_label": "2026-11",
   "case_shiller_latest": "2026-10",
   "mortgage_latest": "2026-12",
-  "build_time": "2026-12-29T19:03:01Z",
+  "build_time": "2026-12-31T19:02:55Z",
   "csv_baseline_loaded": true,
   "sa_method": "computed_ratio_to_ma",
   "csv_rows_appended_this_run": 0
