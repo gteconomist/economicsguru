@@ -1,11 +1,8 @@
 {
-  "build_time": "2027-01-01T14:07:04.528500Z",
+  "build_time": "2027-01-01T14:35:19.017673Z",
   "checked_date": "2027-01-01",
-  "stale_count": 2,
-  "stale": [
-    "housing_mortgage_activity.json:mba_refinance: newest observation 2026-12-11 is 21d old (tolerance 20d)",
-    "housing_mortgage_activity.json:mba_purchase: newest observation 2026-12-11 is 21d old (tolerance 20d)"
-  ],
+  "stale_count": 0,
+  "stale": [],
   "datasets": {
     "commodities.json": {
       "status": "ok",
@@ -218,7 +215,7 @@
       "consecutive_misses": 0
     },
     "housing_mortgage_activity.json": {
-      "status": "STALE",
+      "status": "ok",
       "latest": "2026-12-31",
       "age_days": 1,
       "max_age_days": 16,
@@ -228,15 +225,15 @@
       "consecutive_misses": 0,
       "watch": {
         "mba_refinance": {
-          "status": "STALE",
-          "latest": "2026-12-11",
-          "age_days": 21,
+          "status": "ok",
+          "latest": "2026-12-18",
+          "age_days": 14,
           "max_age_days": 20
         },
         "mba_purchase": {
-          "status": "STALE",
-          "latest": "2026-12-11",
-          "age_days": 21,
+          "status": "ok",
+          "latest": "2026-12-18",
+          "age_days": 14,
           "max_age_days": 20
         },
         "affordability_index": {

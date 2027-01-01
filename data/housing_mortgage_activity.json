@@ -7711,6 +7711,10 @@
     [
       "2026-12-11",
       148.7
+    ],
+    [
+      "2026-12-18",
+      139.9
     ]
   ],
   "mba_refinance": [
@@ -15424,10 +15428,14 @@
     ],
     [
       "2026-12-11",
-      500.3
+      502.7
+    ],
+    [
+      "2026-12-18",
+      477.6
     ]
   ],
-  "mba_latest_week": "2026-12-11",
+  "mba_latest_week": "2026-12-18",
   "mba_refi_share": 41.8,
   "mba_arm_share": 11.8,
   "mba_latest_source": "https://www.mba.org/news-and-research/newsroom/news/2026/12/09/mortgage-applications-decrease-in-latest-mba-weekly-survey",
@@ -68868,14 +68876,14 @@
       "label": "2026-12-31"
     },
     "purchase_index": {
-      "value": 148.7,
-      "delta": -0.3,
-      "label": "2026-12-11"
+      "value": 139.9,
+      "delta": -8.8,
+      "label": "2026-12-18"
     },
     "refinance_index": {
-      "value": 500.3,
-      "delta": -5.1,
-      "label": "2026-12-11"
+      "value": 477.6,
+      "delta": -25.1,
+      "label": "2026-12-18"
     },
     "refi_share": {
       "value": 41.8,
@@ -68908,8 +68916,8 @@
       "label": "2025-12-31"
     }
   },
-  "latest_label": "2026-12-11",
-  "build_time": "2027-01-01T13:49:38Z",
+  "latest_label": "2026-12-18",
+  "build_time": "2027-01-01T14:30:17Z",
   "csv_rows_appended_this_run": 0,
   "tavily_scrape_succeeded": true,
   "eff_rate_succeeded": true,
@@ -68917,7 +68925,7 @@
   "debt_csv_rows": 111,
   "debt_latest_quarter": "2026-09-30",
   "csv_baseline_loaded": true,
-  "mba_history_rows": 1928,
+  "mba_history_rows": 1929,
   "hai_csv_loaded": true,
   "hai_csv_rows": 551,
   "hai_csv_rows_appended_this_run": 0,
