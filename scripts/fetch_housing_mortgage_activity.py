@@ -389,7 +389,17 @@ def scrape_mba_latest():
 
     # Newest publication date first, then by mirror preference.
     ordered = sorted(candidates.items(), key=lambda kv: (-_date_key(kv[1][1]), kv[1][0]))
-    print(f"  MBA: {len(ordered)} candidate release URLs; trying up to 5",
+    # 2027-01-01: search results for dated www.mba.org URLs run one to two
+    # weeks behind, and a pure newest-date sort pushed every UNDATED mirror URL
+    # (newslink and the trade republishers, which carry the current week) past
+    # the cut, so the week ending 2026-12-18 was never read. Try the newest
+    # dated URLs AND the best-ranked undated mirrors; the body's "week ending"
+    # sentence still decides which one wins.
+    dated   = [kv for kv in ordered if kv[1][1]]
+    undated = sorted((kv for kv in ordered if not kv[1][1]), key=lambda kv: kv[1][0])
+    to_try  = dated[:3] + undated[:3]
+    print(f"  MBA: {len(ordered)} candidate release URLs "
+          f"({len(dated)} dated, {len(undated)} undated); trying {len(to_try)}",
           file=sys.stderr)
 
     # Several mirrors serve a headline/URL for one week with a body for another
@@ -400,7 +410,7 @@ def scrape_mba_latest():
     # first page that happens to parse.
     parsed = []
 
-    for url, (rank, pub_date) in ordered[:5]:
+    for url, (rank, pub_date) in to_try:
         try:
             text = _get_text_resilient(url, label=f"MBA({url.split('/')[2]})")
         except Exception as e:
