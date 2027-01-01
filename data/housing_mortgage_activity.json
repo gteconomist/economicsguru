@@ -46094,7 +46094,7 @@
     ],
     [
       "2026-12-31",
-      5.04
+      5.05
     ]
   ],
   "spread_30y_10y": [
@@ -57736,7 +57736,7 @@
     ],
     [
       "2026-12-31",
-      2.21
+      2.2
     ]
   ],
   "mortgage_30y_m": [
@@ -68863,8 +68863,8 @@
       "label": "2026-12-31"
     },
     "spread_30y_10y": {
-      "value": 2.21,
-      "delta": 0.02,
+      "value": 2.2,
+      "delta": 0.01,
       "label": "2026-12-31"
     },
     "purchase_index": {
@@ -68909,7 +68909,7 @@
     }
   },
   "latest_label": "2026-12-11",
-  "build_time": "2026-12-31T19:04:39Z",
+  "build_time": "2027-01-01T13:49:38Z",
   "csv_rows_appended_this_run": 0,
   "tavily_scrape_succeeded": true,
   "eff_rate_succeeded": true,
