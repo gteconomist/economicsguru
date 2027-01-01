@@ -319,7 +319,56 @@ _ARM_SHARE_RX = re.compile(
     r"(\d+(?:\.\d+)?)\s*percent", re.IGNORECASE)
 
 
-def scrape_mba_latest():
+_MBA_RELEASE_BASE = "https://www.mba.org/news-and-research/newsroom/news"
+_MBA_SLUGS_WEEKLY = [
+    "mortgage-applications-decrease-in-latest-mba-weekly-survey",
+    "mortgage-applications-increase-in-latest-mba-weekly-survey",
+]
+# After the year-end office closing MBA reports two weeks in one release.
+_MBA_SLUGS_TWO_WEEK = [
+    "mortgage-applications-decreased-over-a-two-week-period-in-latest-mba-weekly-survey",
+    "mortgage-applications-increased-over-a-two-week-period-in-latest-mba-weekly-survey",
+]
+
+
+def mba_direct_release_urls(csv_last_week, today=None):
+    """Release pages built straight from the calendar, newest Wednesday first.
+
+    Added 2027-01-01. The search index lists a dated www.mba.org release one to
+    two weeks after it is published, so a scrape that waits for search to find
+    the page runs a week or two late (the week ending 2026-12-18 never
+    arrived). The release address is predictable: it goes out on a Wednesday
+    for the week that ended the Friday before, at
+    /newsroom/news/YYYY/MM/DD/<headline slug>, and the headline is one of a
+    few fixed phrases. So ask for those pages directly.
+
+    Only Wednesdays whose survey week is newer than the CSV are returned, so a
+    run that is already current makes no extra requests. Returns a list of
+    (release_date_iso, [urls]) groups; the caller stops at the first group
+    that yields a parsed release.
+    """
+    today = today or dt.date.today()
+    try:
+        last = dt.date.fromisoformat(csv_last_week) if csv_last_week else None
+    except ValueError:
+        last = None
+    groups = []
+    d = today
+    for _ in range(21):                       # look back three weeks at most
+        if d.weekday() == 2:                  # Wednesday
+            week_end = d - dt.timedelta(days=5)   # the Friday before
+            if last is not None and week_end <= last:
+                break
+            slugs = list(_MBA_SLUGS_WEEKLY)
+            if last is None or (week_end - last).days >= 14:
+                slugs += _MBA_SLUGS_TWO_WEEK
+            groups.append((d.isoformat(),
+                           [f"{_MBA_RELEASE_BASE}/{d:%Y/%m/%d}/{slug}" for slug in slugs]))
+        d -= dt.timedelta(days=1)
+    return groups
+
+
+def scrape_mba_latest(csv_last_week=None):
     """Search + extract the most recent MBA Weekly Applications press release.
     Returns dict with week_end (YYYY-MM-DD), composite, purchase, refinance,
     refi_share, arm_share -- any subset may be None if not parseable.
@@ -383,7 +432,8 @@ def scrape_mba_latest():
             pub_date = f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else ""
             candidates[url] = (_rank(url), pub_date)
 
-    if not candidates:
+    direct_groups = mba_direct_release_urls(csv_last_week)
+    if not candidates and not direct_groups:
         print("  MBA scrape: no candidate URLs found in search results", file=sys.stderr)
         return None
 
@@ -410,11 +460,30 @@ def scrape_mba_latest():
     # first page that happens to parse.
     parsed = []
 
-    for url, (rank, pub_date) in to_try:
+    # Calendar-built release pages go first (see mba_direct_release_urls). Each
+    # Wednesday is a group of alternative headlines; most will not exist, which
+    # is expected. Stop at the first Wednesday that yields a release.
+    queue = []
+    for rel_date, urls in direct_groups:
+        for u in urls:
+            queue.append((u, rel_date))
+    queue += [(u, None) for u, _meta in to_try]
+    if direct_groups:
+        print(f"  MBA: trying {sum(len(u) for _d, u in direct_groups)} calendar-built "
+              f"release URLs for {[g[0] for g in direct_groups]} first", file=sys.stderr)
+    direct_hit = None
+
+    for url, direct_date in queue:
+        if direct_date is not None and direct_hit is not None:
+            continue                      # a newer or same Wednesday already parsed
         try:
             text = _get_text_resilient(url, label=f"MBA({url.split('/')[2]})")
         except Exception as e:
-            print(f"  MBA fetch failed for {url}: {e}", file=sys.stderr)
+            if direct_date is not None:
+                print(f"  MBA calendar URL not available ({url.rsplit('/', 1)[-1][:45]}, "
+                      f"{direct_date})", file=sys.stderr)
+            else:
+                print(f"  MBA fetch failed for {url}: {e}", file=sys.stderr)
             continue
         # Week-ending date
         we = _WEEK_ENDING_RX.search(text)
@@ -488,6 +557,8 @@ def scrape_mba_latest():
         print(f"  MBA candidate parsed: week_end={week_end} from {url}",
               file=sys.stderr)
         parsed.append(out)
+        if direct_date is not None:
+            direct_hit = direct_date
 
     if not parsed:
         return None
@@ -1309,7 +1380,7 @@ def main():
     mba_scraped = None
     if os.environ.get("TAVILY_API_KEY"):
         try:
-            mba_scraped = scrape_mba_latest()
+            mba_scraped = scrape_mba_latest(mba_hist[-1][0] if mba_hist else None)
         except Exception as e:
             print(f"  MBA scrape unexpectedly failed: {e}", file=sys.stderr)
             mba_scraped = None
