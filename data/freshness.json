@@ -1,5 +1,5 @@
 {
-  "build_time": "2027-01-01T13:53:18.679211Z",
+  "build_time": "2027-01-01T14:07:04.528500Z",
   "checked_date": "2027-01-01",
   "stale_count": 2,
   "stale": [
@@ -270,10 +270,10 @@
       "latest": "2026-12-31",
       "age_days": 1,
       "max_age_days": 66,
-      "build_age_days": 9,
+      "build_age_days": 0,
       "note": "Census new residential sales ~day 25 (R~25).",
-      "wrote_this_run": false,
-      "consecutive_misses": 1
+      "wrote_this_run": true,
+      "consecutive_misses": 0
     },
     "housing_permits.json": {
       "status": "ok",
