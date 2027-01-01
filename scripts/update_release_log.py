@@ -52,6 +52,7 @@ RELEASES = [
     ("cb",        "consumer.json",               "cb_confidence",     "Conference Board Confidence",     "index1",   "/consumer/retail-confidence/#cCsConfBoard",   "Consumer › Retail & Confidence"),
     ("credit",    "consumer.json",               "@credit_change",    "Consumer Credit (G.19)",          "usd_bn",   "/consumer/income-spending-debt/#cCsCreditChange", "Consumer › Income & Spending"),
     ("existing",  "housing_existing.json",       "sales",             "Existing Home Sales",             "millions", "/housing/existing/",                 "Housing › Existing"),
+    ("caseshiller","housing_existing.json",      "case_shiller_yoy",  "Case-Shiller Home Price Index",   "pct_yoy",  "/housing/existing/#cEhCsYoy",        "Housing › Existing"),
     ("newhomes",  "housing_new.json",            "sales",             "New Home Sales",                  "thousands","/housing/new-homes/",                "Housing › New Homes"),
     ("nahb",      "housing_new.json",            "nahb_hmi",          "NAHB Housing Market Index",       "index0",   "/housing/new-homes/#cNhNahbHmi",          "Housing › New Homes"),
     ("permits",   "housing_permits.json",        "permits_total",     "Building Permits & Starts",       "permits",  "/housing/permits-starts/",           "Housing › Permits & Starts"),
