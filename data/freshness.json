@@ -1,5 +1,5 @@
 {
-  "build_time": "2027-01-01T14:35:19.017673Z",
+  "build_time": "2027-01-01T20:50:55.767333Z",
   "checked_date": "2027-01-01",
   "stale_count": 0,
   "stale": [],
@@ -9,9 +9,9 @@
       "latest": "2026-12-31",
       "age_days": 1,
       "max_age_days": 8,
-      "build_age_days": null,
+      "build_age_days": 0,
       "note": "Daily, but metals only refresh once/day on the native cron (MetalPriceAPI free tier).",
-      "wrote_this_run": null,
+      "wrote_this_run": true,
       "consecutive_misses": 0,
       "watch": {
         "bitcoin": {
@@ -22,8 +22,8 @@
         },
         "gold": {
           "status": "ok",
-          "latest": "2026-12-30",
-          "age_days": 2,
+          "latest": "2026-12-31",
+          "age_days": 1,
           "max_age_days": 8
         }
       }
